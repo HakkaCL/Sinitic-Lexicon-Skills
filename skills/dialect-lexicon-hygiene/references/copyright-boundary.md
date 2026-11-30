@@ -6,13 +6,13 @@ Digitizing in-copyright dialect dictionaries requires a strict separation betwee
 
 | Repository | Visibility | Allowed Contents |
 |---|---|---|
-| `*-Work` | **Private** | OCR transcriptions, builder scripts, `_provenance.tsv` (line numbers & short gloss summaries used for s2t/polyphone disambiguation), `_審計.tsv`, `_有音無字.tsv`, `_待辦.tsv`, external reference snapshots |
+| Working repo (e.g., `*-Work`) | **Private** | OCR transcriptions, builder scripts, `_provenance.tsv` (line numbers & short gloss summaries used for s2t/polyphone disambiguation), `_審計.tsv`, `_有音無字.tsv`, `_待辦.tsv`, external reference snapshots |
 | Public Release | **Public** (CC BY 4.0) | Final character/word–pronunciation TSVs ONLY, `docs/schema.md`, per-dialect `README.md`, `NOTICE.md`, `LICENSE-DATA` |
 
 ## What Must NEVER Enter the Public Release
 
 1. Dictionary definitions, Mandarin translations, or usage glosses.
-2. Full illustrative example sentences (filter out non-proverb example sentences from web dictionaries).
+2. Full illustrative example sentences (distinguish true proverbs/idioms from editorial usage examples).
 3. Scanned page images or original layout/pagination reproductions.
 4. Internal `_provenance.tsv` / `_審計.tsv` / `_待辦.tsv` files.
 

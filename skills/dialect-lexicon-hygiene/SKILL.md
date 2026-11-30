@@ -15,7 +15,7 @@ Standardize script forms, cross-check character and word tables against each oth
 
 ### Step 1: Phonology-assisted Simplified → Traditional conversion
 
-Naive OpenCC `s2t` frequently corrupts Sinitic dialect words (`面皮 → 麵皮`, `晒谷 → 晒谷` instead of `曬穀`, `发` / `只` / `干` / `里` mis-disambiguated). Use `./scripts/s2t_phon.py` to disambiguate 1-to-many Simplified characters using the **target dialect's own character pronunciation table** before falling back to OpenCC:
+Naive OpenCC `s2t` frequently corrupts Sinitic dialect words (`面皮 → 麵皮`, `晒谷 → 曬谷` instead of `曬穀`, `发` / `只` / `干` / `里` mis-disambiguated). Use `./scripts/s2t_phon.py` to disambiguate 1-to-many Simplified characters using the **target dialect's own character pronunciation table** before falling back to OpenCC:
 
 ```bash
 python3 ./scripts/s2t_phon.py \
@@ -50,7 +50,7 @@ Audit outputs:
 
 ### Step 3: Copyright-clean Work → Release export
 
-Keep private provenance (`_provenance.tsv`), audit logs (`_詞表審計.tsv`), `_有音無字.tsv`, and `_待辦.tsv` strictly inside a **private `-Work` repository**, and export only factual character/word–pronunciation tables to a **public release repository** using `./scripts/export_release.py`:
+Keep private provenance (`_provenance.tsv`), audit logs (`_審計.tsv`), `_有音無字.tsv`, and `_待辦.tsv` strictly inside a **private working repository** (e.g., `*-Work`), and export only factual character/word–pronunciation tables to a **public release repository** using `./scripts/export_release.py`:
 
 ```bash
 python3 ./scripts/export_release.py \

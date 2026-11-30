@@ -8,13 +8,13 @@
 
 ## 包含三個獨立 Skill
 
-> 💡 **漢語方言學研究者請先點「原理與使用說明（人讀）」**：每個 Skill 都備有免寫程式、無須計算語言學背景即可看懂的白話原理頁；`SKILL.md` 則供 AI 助手載入執行。
+每個 Skill 均附有中文原理與使用說明（`README.md`），以及供 AI Agent 載入的執行規範（`SKILL.md`）：
 
-| Skill | 定位 | 原理與使用說明（人讀） | AI 規範 | 核心腳本 |
+| Skill | 定位 | 說明文件 | Agent 規範 | 核心腳本 |
 |---|---|---|---|---|
-| `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [研究者說明頁](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
-| `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [研究者說明頁](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
-| `dialect-lexicon-hygiene` | **簡繁詞級消歧、字詞互證與合規發佈** | [研究者說明頁](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
+| `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [原理與使用說明](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
+| `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [原理與使用說明](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
+| `dialect-lexicon-hygiene` | **簡繁詞級消歧、字詞互證與合規發佈** | [原理與使用說明](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
 
 ---
 
@@ -25,7 +25,7 @@
 | Preset | 檔案 | 適用範圍 |
 |---|---|---|
 | `ipa_generic` | [`shared/presets/ipa_generic.json`](shared/presets/ipa_generic.json) | **任意漢語方言**（國際音標 IPA＋調號） |
-| `hakka_taiwan` | [`shared/presets/hakka_taiwan.json`](shared/presets/hakka_taiwan.json) | 臺灣客拼（1–8 調，含梅惠／汀州／寶安／香港新界） |
+| `hakka_taiwan` | [`shared/presets/hakka_taiwan.json`](shared/presets/hakka_taiwan.json) | 臺灣客拼（1–8 調，相容各主流客家音系變體） |
 | `jyutping` | [`shared/presets/jyutping.json`](shared/presets/jyutping.json) | 粵拼 Jyutping（1–6 調，支援 7/8/9 入聲調） |
 | `tailo` | [`shared/presets/tailo.json`](shared/presets/tailo.json) | 臺羅 Tâi-lô（1–8 調，含 `-h` 喉塞與 `-nn` 鼻化） |
 
@@ -35,21 +35,21 @@
 
 在公開的 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（9 點 59,067 條）與 [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（8 點 116,963 條）上的實證表現：
 
-- **字表多引擎校錯（`dialect-zibiao-audit`）**：成功於多本 OCR 詞典／同音字表中自動揪出送氣漏標、入聲配舒聲調、形近錯字（如 `己/已/巳`、`碑/碎`、`襖/祆`）並將多點 Tier 1A 壓至 0。
+- **字表多引擎校錯（`dialect-zibiao-audit`）**：於多本 OCR 詞典／同音字表中自動揪出送氣漏標、入聲配舒聲調、形近錯字（如 `己/已/巳`、`碑/碎`、`襖/祆`），並將高置信度單步音標錯漏（Tier 1A）壓至 0。
 - **多音字五引擎消歧盲測（`dialect-polyphone-disambig`，深圳寶安 15,017 處無偏跨條金標）**：
   - `E1` 七點客家詞表跨點投影：**94.1%**（2,726/2,896）
   - `E2a` 鎖定雙字子詞遷移：**96.7%**（1,802/1,863）
   - `E2b` 留一法全一致二元語素：**97.8%**（2,200/2,249）
+  - `E4` 廣韻十六攝×普通話詞組破音橋：**90.9%**
   - `E3` 同義項 10:1 優勢先驗：**98.4%**（5,874/5,968）
-  - `E4` 廣韻十六攝×普通話詞組破音橋：**90.9%+**
-  - *(消融淘汰對照)* 文白語體硬規則僅 **55.7%–73.0%**，依實證結果明確剔除。
+  - 對照基準：依書面／口語標籤硬派文白讀僅達 **55.7%–73.0%**，故套件不採用語體硬規則。
 - **網頁內聯 SVG 造字確定性還原**：0 歧義還原 **207 個方言字**（4,110/4,346 次出現，**94.6%**）。
 
 ---
 
 ## 安裝與快速上手
 
-### 1. 下載開源中古音與簡繁對照基準（CC0 / Apache-2.0）
+### 1. 下載開源中古音與簡繁對照基準
 
 ```bash
 python3 shared/fetch_open_data.py

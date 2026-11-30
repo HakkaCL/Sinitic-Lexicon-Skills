@@ -45,7 +45,7 @@ python3 ./scripts/audit_zibiao.py \
 ```
 
 Optional enhancements:
-- **Cross-dialect corroboration**: pass `--ref-dir /path/to/sister_tsvs/` (or an MCPDict folder) so the script learns unsupervised initial/coda/tone correspondences against sister dialects and flags Tier 3 double-vetoes.
+- **Cross-dialect corroboration**: pass `--ref-dir /path/to/sister_tsvs/` (or a folder of exported MCPDict / 漢字音典 TSV tables) so the script learns unsupervised initial/coda/tone correspondences against sister dialects and flags Tier 3 double-vetoes.
 - **Skip visual rendering** (headless environments without Pillow/CJK fonts): add `--no-visual`.
 - **Custom column names**: auto-detects `#字`/`字`/`char` and `客拼`/`拼音`/`音標`/`pron`/`ipa`, or override via `--char-col` / `--pron-col`.
 
