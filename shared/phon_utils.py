@@ -40,8 +40,28 @@ for _m in "端透定泥知徹澄孃精清從心邪莊初崇生俟章昌常書船
 
 POS_RE = re.compile(
     r"^([幫滂並明端透定泥知徹澄孃精清從心邪莊初崇生俟章昌常書船日見溪羣疑影曉匣云以來])"
-    r"([開合])?([一二三四])([AB])?(.+)([平上去入])$"
+    r"([開合])?([一二三四])([ABC])?(.+)([平上去入])$"
 )
+
+MU_TO_ZU = {
+    "幫": "幫", "滂": "幫", "並": "幫", "明": "幫",
+    "端": "端", "透": "端", "定": "端", "泥": "端",
+    "知": "知", "徹": "知", "澄": "知", "孃": "知",
+    "精": "精", "清": "精", "從": "精", "心": "精", "邪": "精",
+    "莊": "莊", "初": "莊", "崇": "莊", "生": "莊", "俟": "莊",
+    "章": "章", "昌": "章", "常": "章", "書": "章", "船": "章",
+    "見": "見", "溪": "見", "羣": "見", "疑": "見",
+    "影": "影", "曉": "影", "匣": "影", "云": "影",
+    "來": None, "日": None, "以": None,
+}
+
+MU_TO_YIN = {
+    **{m: "脣" for m in "幫滂並明"},
+    **{m: "舌" for m in "端透定泥知徹澄孃來"},
+    **{m: "齒" for m in "精清從心邪莊初崇生俟章昌常書船日"},
+    **{m: "牙" for m in "見溪羣疑"},
+    **{m: "喉" for m in "影曉匣云以"},
+}
 
 YUN_TO_SHE = {}
 for _she, _yuns in {
@@ -50,8 +70,8 @@ for _she, _yuns in {
     "止": "支脂之微紙旨止尾寘至志未",
     "遇": "魚虞模語麌姥御遇暮",
     "蟹": "齊祭泰佳皆夬灰咍廢薺駭賄海霽卦怪代隊",
-    "臻": "真諄臻文欣元魂痕軫準吻隱阮混很震稕問焮願慁恨質術櫛物迄月沒",
-    "山": "寒桓刪山先仙旱緩潸產銑獮翰換諫襉霰線曷末黠鎋屑薛",
+    "臻": "真諄臻文殷欣魂痕軫準吻隱混很震稕問焮慁恨質術櫛物迄沒",
+    "山": "寒桓刪山先仙元旱緩潸產銑獮阮翰換諫襉霰線願曷末黠鎋屑薛月",
     "效": "豪肴宵蕭皓巧小篠號效笑嘯",
     "果": "歌戈哿果箇過",
     "假": "麻馬禡",
@@ -234,11 +254,13 @@ def load_guangyun(data_dir: Path, variants: dict = None):
             m = POS_RE.match(pos)
             if not m:
                 continue
-            mu, hu, deng, _, yun, diao = m.groups()
+            mu, hu, deng, lei, yun, diao = m.groups()
             hu = hu or ""
+            lei = lei or ""
             is_ru = "入" if diao == "入" else "舒"
             char_gy[ch].append({
-                "xy": xy, "pos": pos, "mu": mu, "hu": hu, "deng": deng,
+                "xy": xy, "pos": pos, "mu": mu, "zu": MU_TO_ZU.get(mu), "yin": MU_TO_YIN.get(mu, ""),
+                "qz": QINGZHUO[mu], "hu": hu, "deng": deng, "lei": lei,
                 "yun": yun, "diao": diao, "she": YUN_TO_SHE.get(yun[:1], ""),
                 "ini_ctx": (mu, "三" if deng == "三" else "非三", hu if mu in "見溪羣疑影曉匣" else ""),
                 "fin_ctx": (hu, deng, yun, is_ru, PLACE_GRP[mu]),

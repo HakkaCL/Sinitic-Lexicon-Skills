@@ -6,7 +6,7 @@
 
 ---
 
-## 包含三個獨立 Skill
+## 包含四個獨立 Skill
 
 每個 Skill 均附有中文原理與使用說明（`README.md`），以及供 AI Agent 載入的執行規範（`SKILL.md`）：
 
@@ -15,6 +15,7 @@
 | `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [原理與使用說明](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
 | `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [原理與使用說明](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
 | `dialect-lexicon-hygiene` | **簡繁詞級消歧與字詞互證校驗** | [原理與使用說明](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
+| `dialect-tshet-uinh-deriver` | **方言《切韻》推導器構建與驗證** | [原理與使用說明](skills/dialect-tshet-uinh-deriver/README.md) | [`SKILL.md`](skills/dialect-tshet-uinh-deriver/SKILL.md) | `profile_mc_rules.py`<br>`eval_deriver.mjs` |
 
 ---
 
@@ -44,6 +45,7 @@
   - `E3` 同義項 10:1 優勢先驗：**98.4%**（5,874/5,968）
   - 對照基準：依書面／口語標籤硬派文白讀僅達 **55.7%–73.0%**，故套件不採用語體硬規則。
 - **網頁內聯 SVG 造字確定性還原**：0 歧義還原 **207 個方言字**（4,110/4,346 次出現，**94.6%**）。
+- **方言《切韻》推導器構建與驗證（`dialect-tshet-uinh-deriver`）**：以興寧話（5,213 切韻字）首輪產出 189 行標準 `tshet-uinh` JS 推導器，全量 **3,804/3,804** 音韻地位 0 報錯，文讀 **65.0%**／文∪白 **70.9%**（對照 `nk2028` 人工編寫的大埔百侯 `taibu.js` 70.4%、香港客家 `hionggong.js` 70.7%）。
 
 ---
 
@@ -55,6 +57,8 @@
 python3 shared/fetch_open_data.py
 # 可選：安裝進階依賴（視覺形近、OpenCC、普通話詞組橋）
 pip install -r requirements.txt
+# 可選：安裝切韻推導器 Node 驗證依賴（需 Node.js >= 18）
+npm --prefix skills/dialect-tshet-uinh-deriver install
 ```
 
 ### 2. 作為 AI Agent Plugin / Skills 使用
@@ -86,6 +90,11 @@ python3 skills/dialect-lexicon-hygiene/scripts/s2t_phon.py \
 python3 skills/dialect-lexicon-hygiene/scripts/audit_word_char.py \
   --chars examples/sample_char_table.tsv \
   --words examples/sample_word_table.tsv \
+  --preset hakka_taiwan
+
+# 產出中古音 → 方言音韻畫像（供編寫 nk2028 tshet-uinh 推導器）
+python3 skills/dialect-tshet-uinh-deriver/scripts/profile_mc_rules.py \
+  --input examples/sample_char_table.tsv \
   --preset hakka_taiwan
 ```
 

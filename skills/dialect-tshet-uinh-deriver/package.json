@@ -1,0 +1,10 @@
+{
+  "name": "dialect-tshet-uinh-deriver",
+  "private": true,
+  "type": "module",
+  "description": "Node verification harness for Sinitic dialect TshetUinh (切韻) deriver scripts",
+  "dependencies": {
+    "tshet-uinh": "^0.15.1",
+    "tshet-uinh-deriver-tools": "^0.2.0"
+  }
+}
