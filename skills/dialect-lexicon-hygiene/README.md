@@ -1,4 +1,4 @@
-# 方言字詞表簡繁消歧、互證與合規發佈工具
+# 方言字詞表簡繁消歧、互證與公開發佈工具
 
 > AI Agent 執行規範見 [`SKILL.md`](SKILL.md)；版權邊界與 `NOTICE.md` 範本見 [`references/copyright-boundary.md`](references/copyright-boundary.md)（英文）；標準欄位規範見 [`references/schema-spec.md`](references/schema-spec.md)（英文）。
 
@@ -56,7 +56,7 @@ flowchart LR
 | **私有工作庫**（例如 `*-Work`） | 僅內部可見（私有） | 建表腳本、原書行號與簡短釋義備查（`_provenance.tsv`）、審計清單（`_審計.tsv`）、有音無字（`_有音無字.tsv`）、待辦表（`_待辦.tsv`） |
 | **公開發佈庫**（Public） | 公開開源（CC BY 4.0） | **僅放最終字音表／詞音表**（純事實性「字／詞—讀音」對應）、欄位說明、`NOTICE.md` 版權聲明與授權檔 |
 
-每次匯出公開庫時，`export_release.py` 會自動執行合規檢查：
+每次匯出公開庫時，`export_release.py` 會自動執行發佈前檢查：
 - 清單中混入 `_` 開頭的私有過程檔 → **直接報錯拒絕匯出**；
 - 任何待發佈表格的欄名含有 `釋義`、`普通話`、`例句`、`對譯`、`gloss`、`translation` → **直接報錯拒絕匯出**；
 - 缺少 `NOTICE.md` 或 `LICENSE` 授權檔 → **直接報錯拒絕匯出**。
@@ -99,7 +99,7 @@ python3 skills/dialect-lexicon-hygiene/scripts/audit_word_char.py \
   --preset hakka_taiwan \
   --out-audit 字詞反查審計.tsv
 
-# 3. 公開庫合規匯出（建議先以 --dry-run 檢查，確認無誤後去掉該參數正式匯出）
+# 3. 公開庫匯出（建議先以 --dry-run 預檢，確認無誤後去掉該參數正式匯出）
 python3 skills/dialect-lexicon-hygiene/scripts/export_release.py \
   --manifest examples/sample_release_manifest.json \
   --work-root . \

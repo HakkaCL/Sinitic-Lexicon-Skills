@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [原理與使用說明](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
 | `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [原理與使用說明](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
-| `dialect-lexicon-hygiene` | **簡繁詞級消歧、字詞互證與合規發佈** | [原理與使用說明](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
+| `dialect-lexicon-hygiene` | **簡繁詞級消歧、字詞互證與公開發佈** | [原理與使用說明](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
 
 ---
 
