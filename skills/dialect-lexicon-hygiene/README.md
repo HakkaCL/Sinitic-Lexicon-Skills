@@ -1,4 +1,4 @@
-# 方言字詞表簡繁消歧、互證與公開發佈工具
+# 方言字詞表簡繁消歧與字詞互證校驗工具
 
 > AI Agent 執行規範見 [`SKILL.md`](SKILL.md)；版權邊界與 `NOTICE.md` 範本見 [`references/copyright-boundary.md`](references/copyright-boundary.md)（英文）；標準欄位規範見 [`references/schema-spec.md`](references/schema-spec.md)（英文）。
 
