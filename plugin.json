@@ -1,0 +1,14 @@
+{
+  "name": "sinitic-lexicon-skills",
+  "displayName": "Sinitic Lexicon Skills",
+  "version": "0.1.0",
+  "description": "General-purpose computational dialectology skills for Sinitic languages: multi-engine character-table OCR auditing (Guangyun EM + cross-dialect + visual similarity), polyphone word-table disambiguation with blind ablation, and phonology-assisted s2t & copyright-safe release pipelines.",
+  "author": {
+    "name": "HakkaCL"
+  },
+  "suggestedPrompts": [
+    "Audit my dialect character table TSV for OCR typos and missing common characters using Guangyun EM and visual similarity",
+    "Disambiguate polyphonic words from my dialect character table and word list, and run a blind ablation benchmark first",
+    "Run phonology-assisted Simplified-to-Traditional conversion, char-word reverse audit, and export a copyright-clean release repo"
+  ]
+}

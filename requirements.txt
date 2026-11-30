@@ -1,0 +1,5 @@
+# Core scripts run on Python 3.9+ stdlib; install optional packages for full engines:
+opencc-python-reimplemented>=0.1.7   # Simplified-to-Traditional fallback (s2t_phon.py / disambig_words.py)
+pypinyin>=0.51.0                     # Mandarin phrase-dictionary bridge (Engine 4 in disambig_words.py)
+Pillow>=10.0.0                       # 28x28 glyph rendering for visual OCR recall (Tier 1B in audit_zibiao.py)
+numpy>=1.24.0                        # Cosine similarity matrix for visual OCR recall (Tier 1B)

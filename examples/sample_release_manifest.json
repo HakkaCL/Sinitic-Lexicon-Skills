@@ -1,0 +1,10 @@
+{
+  "clean_dirs": ["data"],
+  "files": [
+    {"src": "examples/sample_char_table.tsv", "dst": "data/sample_char_table.tsv"},
+    {"src": "examples/sample_word_table.tsv", "dst": "data/sample_word_table.tsv"},
+    {"src": "examples/NOTICE.md", "dst": "NOTICE.md"},
+    {"src": "README.md", "dst": "README.md"},
+    {"src": "LICENSE", "dst": "LICENSE"}
+  ]
+}

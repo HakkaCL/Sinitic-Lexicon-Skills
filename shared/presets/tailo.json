@@ -1,0 +1,41 @@
+{
+  "name": "tailo",
+  "description": "Taiwanese Minnan Romanization (臺羅 Tâi-lô) with 1-8 tones (4/8 checked tones, -h glottal stop, -nn nasalization).",
+  "mode": "romanization",
+  "initials": [
+    "tsh", "ph", "th", "kh", "ng", "ts",
+    "p", "b", "m", "t", "n", "l", "k", "g", "h", "s", "j"
+  ],
+  "initial_classes": {
+    "p": "P", "ph": "P", "b": "M", "m": "M",
+    "t": "T", "th": "T", "n": "N", "l": "N",
+    "k": "K", "kh": "K", "g": "NG", "ng": "NG",
+    "ts": "TS", "tsh": "TS", "s": "S", "j": "Z", "h": "H", "": "Z"
+  },
+  "place_of_articulation": {
+    "p": "唇", "ph": "唇", "b": "唇", "m": "唇",
+    "k": "牙喉", "kh": "牙喉", "g": "牙喉", "ng": "牙喉", "h": "牙喉", "": "牙喉"
+  },
+  "aspirated_initials": ["ph", "th", "kh", "tsh"],
+  "voiced_initials": ["b", "g", "j"],
+  "sonorant_initials": ["m", "n", "l", "ng", "b", "g", "j", ""],
+  "aspiration_pairs": [["p", "ph"], ["t", "th"], ["k", "kh"], ["ts", "tsh"]],
+  "confusable_initials": [
+    ["l", "n"], ["b", "m"], ["g", "ng"], ["j", "l"], ["ts", "s"], ["tsh", "s"], ["h", ""]
+  ],
+  "stop_codas": ["p", "t", "k", "h"],
+  "nasal_codas": ["m", "n", "ng", "nn"],
+  "confusable_codas": [["m", "n"], ["n", "ng"], ["p", "t"], ["t", "k"], ["k", "h"], ["t", "h"]],
+  "confusable_vowels": [
+    ["o", "oo"], ["e", "i"], ["a", "e"], ["u", "o"], ["an", "ian"], ["ang", "ong"]
+  ],
+  "syllabic_finals": ["m", "ng"],
+  "tone_rules": {
+    "checked_tones": ["4", "8"],
+    "ping_yin": ["1"], "ping_yang": ["5"],
+    "shang_yin": ["2"], "shang_yang": ["2", "6", "7"],
+    "qu_yin": ["3"], "qu_yang": ["7"],
+    "ru_yin": ["4"], "ru_yang": ["8"]
+  },
+  "cross_dialect_tone_pairs": [["3", "7"], ["2", "6"]]
+}
