@@ -8,11 +8,13 @@
 
 ## 包含三個獨立 Skill
 
-| Skill | 定位 | 核心能力 | 腳本 |
-|---|---|---|---|
-| [`dialect-zibiao-audit`](skills/dialect-zibiao-audit/SKILL.md) | **方言字表多引擎審計與 OCR 校錯** | 《廣韻》3 輪無監督 EM 三維驚奇度、同片姊妹點無監督對齊、單步音標 OCR 躍遷（Tier 1A）、宋體 28×28 視覺形近×同音缺位反查（Tier 1B）、高頻缺字審計 | `audit_zibiao.py` |
-| [`dialect-polyphone-disambig`](skills/dialect-polyphone-disambig/SKILL.md) | **方言詞表多音字消歧與自由變體建庫** | E0（顯性夾注／跨條鎖定／自由變體兼收＋疊字同步）→ E1（姊妹詞表三維音系投影）→ E2（詞內子詞與二元語素自舉）→ E4（《廣韻》十六攝×標準詞組破音橋）→ E3（同義項優勢先驗），**內建無偏盲測消融評估** | `disambig_words.py`<br>`eval_ablation.py` |
-| [`dialect-lexicon-hygiene`](skills/dialect-lexicon-hygiene/SKILL.md) | **簡繁詞級消歧、字詞互證與合規發佈** | 音韻輔助詞級簡轉繁（修補 OpenCC 方言誤轉）、字表↔詞表雙向反查與多音字例詞註釋覆蓋率檢查、Work／Release 雙庫版權隔離與洩漏攔截匯出 | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
+> 💡 **漢語方言學研究者請先點「原理與使用說明（人讀）」**：每個 Skill 都備有免寫程式、無須計算語言學背景即可看懂的白話原理頁；`SKILL.md` 則供 AI 助手載入執行。
+
+| Skill | 定位 | 原理與使用說明（人讀） | AI 規範 | 核心腳本 |
+|---|---|---|---|---|
+| `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [研究者說明頁](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
+| `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [研究者說明頁](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
+| `dialect-lexicon-hygiene` | **簡繁詞級消歧、字詞互證與合規發佈** | [研究者說明頁](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
 
 ---
 
