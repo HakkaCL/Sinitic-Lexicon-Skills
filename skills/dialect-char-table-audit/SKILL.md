@@ -1,5 +1,5 @@
 ---
-name: dialect-zibiao-audit
+name: dialect-char-table-audit
 description: >-
   Audits Sinitic dialect character pronunciation tables (字音表) for OCR typos,
   misaligned transcriptions, visually confusable wrong characters, and coverage holes
@@ -8,7 +8,7 @@ description: >-
   (Hakka, Cantonese, Minnan, Wu, Gan, Xiang, Jin, or Mandarin dialects) in IPA or romanization.
 ---
 
-# Dialect Character-Table Multi-Engine Audit (`dialect-zibiao-audit`)
+# Dialect Character-Table Multi-Engine Audit (`dialect-char-table-audit`)
 
 Systematically detect character–pronunciation errors in any Sinitic dialect character table without hand-coding dialect sound laws.
 
@@ -37,7 +37,7 @@ For another romanization scheme, copy one of the JSON presets and adjust `initia
 ### Step 2: Run the 5-engine anomaly audit
 
 ```bash
-python3 ./scripts/audit_zibiao.py \
+python3 ./scripts/audit_char_table.py \
   --input path/to/dialect.tsv \
   --preset hakka_taiwan \
   --out audit_report.tsv \
@@ -45,7 +45,7 @@ python3 ./scripts/audit_zibiao.py \
 ```
 
 Optional enhancements:
-- **Cross-dialect corroboration**: pass `--ref-dir /path/to/sister_tsvs/` (or a folder of exported MCPDict / 漢字音典 TSV tables) so the script learns unsupervised initial/coda/tone correspondences against sister dialects and flags Tier 3 double-vetoes.
+- **Cross-dialect corroboration**: pass `--ref-dir /path/to/sister_tsvs/` (or a folder of exported MCPDict / 漢字音典 TSV tables) so the script learns unsupervised initial/coda/tone correspondences against sister dialects and flags Tier 3 double-vetoes. For 1-to-1 same-dialect MCPDict catalog lookup and 3-bucket diagnostic diffing (surfacing truncated rhyme blocks and scan typos), use [`../dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py`](../dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py).
 - **Skip visual rendering** (headless environments without Pillow/CJK fonts): add `--no-visual`.
 - **Custom column names**: auto-detects `#字`/`字`/`char` and `客拼`/`拼音`/`音標`/`pron`/`ipa`, or override via `--char-col` / `--pron-col`.
 
@@ -70,5 +70,5 @@ For mathematical formulas and threshold tuning, see [references/engine-design.md
 ## Verification
 
 After fixing verified OCR errors in your source/errata and rebuilding:
-1. Re-run `audit_zibiao.py` and confirm `Tier1A` drops to `0` (or only documented irregular colloquialisms).
+1. Re-run `audit_char_table.py` and confirm `Tier1A` drops to `0` (or only documented irregular colloquialisms).
 2. Check `coverage_holes.tsv` to verify no high-frequency everyday characters were dropped during parsing.

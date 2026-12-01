@@ -87,7 +87,7 @@ flowchart TD
 
 ### 方式一：透過 AI 助手執行
 將本倉庫安裝為 AI 助手的 Skill／Plugin 後，直接提供字表檔案路徑即可：
-> 「請用 `dialect-zibiao-audit` 幫我檢查 `我的字表.tsv`，這是用國際音標記的粵語／閩南語／客家話字表，輸出可疑錯字報告並按優先度列出前 20 條。」
+> 「請用 `dialect-char-table-audit` 幫我檢查 `我的字表.tsv`，這是用國際音標記的粵語／閩南語／客家話字表，輸出可疑錯字報告並按優先度列出前 20 條。」
 
 ### 方式二：終端機直接執行
 
@@ -96,10 +96,10 @@ flowchart TD
 python3 shared/fetch_open_data.py
 
 # 2. 對字表執行多引擎審計（--preset 可選 ipa_generic / hakka_taiwan / jyutping / tailo）
-python3 skills/dialect-zibiao-audit/scripts/audit_zibiao.py \
+python3 skills/dialect-char-table-audit/scripts/audit_char_table.py \
   --input 你的字表.tsv \
   --preset ipa_generic \
   --out 審計報告.tsv
 ```
 
-若同時提供鄰縣姊妹點字表作旁證，可附加 `--ref-dir 姊妹字表資料夾/`。如需排查特定類型的掃描與轉錄誤差，可一併參考 [`references/ocr-checklist.md`](references/ocr-checklist.md)（英文）中的常見方言文獻 OCR 核查清單。
+若同時提供鄰縣姊妹點字表作旁證，可附加 `--ref-dir 姊妹字表資料夾/`；若要上 MCPDict（漢字音典）檢索同方言點既有字表並做一對一三桶診斷比對，可搭配 [`dialect-ocr-to-char-table`](../dialect-ocr-to-char-table/README.md) 中的 `diff_mcpdict_ref.py`。如需排查特定類型的掃描與轉錄誤差，可一併參考 [`references/ocr-checklist.md`](references/ocr-checklist.md)（英文）中的常見方言文獻 OCR 核查清單。

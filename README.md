@@ -6,13 +6,14 @@
 
 ---
 
-## 包含四個獨立 Skill
+## 包含五個獨立 Skill
 
 每個 Skill 均附有中文原理與使用說明（`README.md`），以及供 AI Agent 載入的執行規範（`SKILL.md`）：
 
 | Skill | 定位 | 說明文件 | Agent 規範 | 核心腳本 |
 |---|---|---|---|---|
-| `dialect-zibiao-audit` | **方言字表多引擎審計與 OCR 校錯** | [原理與使用說明](skills/dialect-zibiao-audit/README.md) | [`SKILL.md`](skills/dialect-zibiao-audit/SKILL.md) | `audit_zibiao.py` |
+| `dialect-ocr-to-char-table` | **紙本文獻 OCR 轉方言字音表（含 MCPDict 診斷比對）** | [原理與使用說明](skills/dialect-ocr-to-char-table/README.md) | [`SKILL.md`](skills/dialect-ocr-to-char-table/SKILL.md) | `inspect_ocr_source.py`<br>`align_word_entries.py`<br>`diff_mcpdict_ref.py`<br>`expand_glyph_forms.py` |
+| `dialect-char-table-audit` | **方言字表多引擎審計與 OCR 校錯** | [原理與使用說明](skills/dialect-char-table-audit/README.md) | [`SKILL.md`](skills/dialect-char-table-audit/SKILL.md) | `audit_char_table.py` |
 | `dialect-polyphone-disambig` | **方言詞表多音字消歧與自由變體建庫** | [原理與使用說明](skills/dialect-polyphone-disambig/README.md) | [`SKILL.md`](skills/dialect-polyphone-disambig/SKILL.md) | `disambig_words.py`<br>`eval_ablation.py` |
 | `dialect-lexicon-hygiene` | **簡繁詞級消歧與字詞互證校驗** | [原理與使用說明](skills/dialect-lexicon-hygiene/README.md) | [`SKILL.md`](skills/dialect-lexicon-hygiene/SKILL.md) | `s2t_phon.py`<br>`audit_word_char.py`<br>`export_release.py` |
 | `dialect-tshet-uinh-deriver` | **方言《切韻》推導器構建與驗證** | [原理與使用說明](skills/dialect-tshet-uinh-deriver/README.md) | [`SKILL.md`](skills/dialect-tshet-uinh-deriver/SKILL.md) | `profile_mc_rules.py`<br>`eval_deriver.mjs` |
@@ -36,7 +37,8 @@
 
 在公開的 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（9 點 59,067 條）與 [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（8 點 116,963 條）上的實證表現：
 
-- **字表多引擎校錯（`dialect-zibiao-audit`）**：於多本 OCR 詞典／同音字表中自動揪出送氣漏標、入聲配舒聲調、形近錯字（如 `己/已/巳`、`碑/碎`、`襖/祆`），並將高置信度單步音標錯漏（Tier 1A）壓至 0。
+- **紙本 OCR 轉字音表與 MCPDict 診斷比對（`dialect-ocr-to-char-table`）**：覆蓋同音字表、HTML 聲韻調大表、單點詞典與多點合編詞典四大文獻體例，內建 HTML 錯欄檢測、`y-`/`w-` 介音防線、帶命中斷言的宣告式勘誤、MCPDict 無監督三桶診斷比對與保護 `体`/`宁` 的冪等繁簡雙形展開。
+- **字表多引擎校錯（`dialect-char-table-audit`）**：於多本 OCR 詞典／同音字表中自動揪出送氣漏標、入聲配舒聲調、形近錯字（如 `己/已/巳`、`碑/碎`、`襖/祆`），並將高置信度單步音標錯漏（Tier 1A）壓至 0。
 - **多音字五引擎消歧盲測（`dialect-polyphone-disambig`，深圳寶安 15,017 處無偏跨條金標）**：
   - `E1` 七點客家詞表跨點投影：**94.1%**（2,726/2,896）
   - `E2a` 鎖定雙字子詞遷移：**96.7%**（1,802/1,863）
@@ -69,8 +71,22 @@ npm --prefix skills/dialect-tshet-uinh-deriver install
 ### 3. 直接當 CLI 執行（附內建範例）
 
 ```bash
+# OCR 原稿結構體檢與詞條對齊抽取字音表
+python3 skills/dialect-ocr-to-char-table/scripts/align_word_entries.py \
+  --input examples/sample_ocr_entries.tsv --preset hakka_taiwan \
+  --out /tmp/raw_chars.tsv --prov /tmp/raw_prov.tsv --todo /tmp/raw_todo.tsv
+
+# 與 MCPDict 既有參考表做無監督三桶診斷比對（僅供回核原圖）
+python3 skills/dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py \
+  --input examples/sample_char_table.tsv --ref examples/sample_mcpdict_ref.tsv \
+  --preset hakka_taiwan --ref-preset ipa_generic --out /tmp/mcpdict_diff.tsv
+
+# 冪等繁簡雙形展開（保護 体／宁 等獨立繁體讀音字）
+python3 skills/dialect-ocr-to-char-table/scripts/expand_glyph_forms.py \
+  --input /tmp/raw_chars.tsv --out /tmp/final_chars.tsv --dual-chars 体,宁
+
 # 字表多引擎異常審計（支援任意 IPA 或預設方案）
-python3 skills/dialect-zibiao-audit/scripts/audit_zibiao.py \
+python3 skills/dialect-char-table-audit/scripts/audit_char_table.py \
   --input examples/sample_char_table.tsv --preset hakka_taiwan --no-visual
 
 # 多音字消歧＋自由變體兼收並蓄
@@ -102,4 +118,4 @@ python3 skills/dialect-tshet-uinh-deriver/scripts/profile_mc_rules.py \
 
 ## 授權
 
-本套件所有程式碼、預設配置與文件以 [MIT License](LICENSE) 開源；`shared/fetch_open_data.py` 所拉取之第三方開源基準（`nk2028/tshet-uinh-data`、`nk2028/yitizi`、`OpenCC`）依各上游專案之 CC0／Apache-2.0 授權使用。本倉庫**不含**任何受版權保護之詞典正文或母本數據。
+本套件所有程式碼、預設配置與文件以 [MIT License](LICENSE) 開源；`shared/fetch_open_data.py` 所拉取之第三方開源基準（`nk2028/tshet-uinh-data`、`nk2028/yitizi`、`nk2028/commonly-used-chinese-characters-and-words`、`OpenCC`）依各上游專案之 CC0／Apache-2.0 授權使用。本倉庫**不含**任何受版權保護之詞典正文或母本數據。

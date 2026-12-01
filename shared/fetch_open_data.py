@@ -4,8 +4,9 @@
 
 Datasets:
   1. nk2028/tshet-uinh-data  -> 廣韻.csv (Middle Chinese rime dictionary, CC0)
-  2. nk2028/yitizi           -> yitizi.txt (CJK variant mappings, CC0)
-  3. OpenCC                  -> STCharacters.txt (Simplified->Traditional candidates, Apache-2.0)
+  2. nk2028/yitizi           -> yitizi.txt, JihThex.csv, ThaJihThex.csv (CJK variant mappings, CC0)
+  3. nk2028/commonly-used    -> common_chars.txt (4,159 common Hanzi for coverage probes, CC0)
+  4. OpenCC                  -> STCharacters.txt (Simplified->Traditional candidates, Apache-2.0)
 
 Usage:
   python3 shared/fetch_open_data.py [--out DIR] [--force]
@@ -21,6 +22,9 @@ DEFAULT_CACHE = HERE / "cache"
 SOURCES = {
     "廣韻.csv": "https://raw.githubusercontent.com/nk2028/tshet-uinh-data/main/%E9%9F%BB%E6%9B%B8/%E5%BB%A3%E9%9F%BB.csv",
     "yitizi.txt": "https://raw.githubusercontent.com/nk2028/yitizi/main/data/yitizi.txt",
+    "JihThex.csv": "https://raw.githubusercontent.com/nk2028/yitizi/main/data/ytenx/JihThex.csv",
+    "ThaJihThex.csv": "https://raw.githubusercontent.com/nk2028/yitizi/main/data/ytenx/ThaJihThex.csv",
+    "common_chars.txt": "https://raw.githubusercontent.com/nk2028/commonly-used-chinese-characters-and-words/main/char.txt",
     "STCharacters.txt": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/STCharacters.txt",
 }
 

@@ -11,7 +11,7 @@ Engines:
   5. Tier 2 (hapax high-surprisal) & Tier 3 (Guangyun + sister double-veto) + coverage holes.
 
 Usage:
-  python3 audit_zibiao.py --input dialect.tsv --preset ipa_generic --out audit.tsv
+  python3 audit_char_table.py --input dialect.tsv --preset ipa_generic --out audit.tsv
 """
 
 import argparse
