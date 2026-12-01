@@ -36,7 +36,7 @@ def main():
     args = ap.parse_args()
 
     preset = pu.load_preset(args.preset)
-    char_prons, char_hom_lists, char_cat, char_hom_wcnt = dw.load_char_lexicon(args.chars)
+    char_prons, char_hom_lists, char_cat, char_hom_wcnt, _ = dw.load_char_lexicon(args.chars)
     sister_words = dw.load_sister_word_tables(args.sister_words, preset)
 
     gy_lookup = None

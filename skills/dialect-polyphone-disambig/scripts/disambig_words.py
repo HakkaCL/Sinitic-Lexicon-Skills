@@ -81,7 +81,7 @@ def load_char_lexicon(path: Path):
             char_cat[ch] = "free_var"
         else:
             char_cat[ch] = "true_poly"
-    return char_prons, char_hom_lists, char_cat, char_hom_wcnt
+    return char_prons, char_hom_lists, char_cat, char_hom_wcnt, hom_col is not None
 
 
 def load_sister_word_tables(paths: list, preset: dict):
@@ -294,7 +294,14 @@ def main():
 
     preset = pu.load_preset(args.preset)
     engines = [e.strip().upper() for e in args.engines.split(",") if e.strip()]
-    char_prons, char_hom_lists, char_cat, char_hom_wcnt = load_char_lexicon(args.chars)
+    char_prons, char_hom_lists, char_cat, char_hom_wcnt, has_hom_col = load_char_lexicon(args.chars)
+    if args.expand_free_variants and not has_hom_col:
+        ap.error(
+            "--expand-free-variants requires a 同形組 (homograph) column in --chars. "
+            "Without it every reading is treated as its own homograph, no character can be "
+            "classified as a free variant, and the flag silently does nothing. "
+            "Add a 同形組 column, or drop --expand-free-variants."
+        )
     sister_words = load_sister_word_tables(args.sister_words, preset) if "E1" in engines else {}
 
     gy_lookup = None

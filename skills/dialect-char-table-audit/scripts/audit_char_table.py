@@ -344,6 +344,11 @@ def main():
     ap.add_argument("--no-visual", action="store_true", help="Disable 28x28 visual similarity engine")
     ap.add_argument("--font", type=Path, default=None, help="Custom CJK Songti/Ming font for Tier 1B visual recall")
     args = ap.parse_args()
+    if args.holes and not args.ref_dir:
+        ap.error(
+            "--holes requires --ref-dir: coverage holes are computed from sister-dialect "
+            "coverage, and no reference data is loaded without --ref-dir."
+        )
 
     preset = pu.load_preset(args.preset)
     data_dir = pu.resolve_data_dir(args.data_dir)
@@ -354,6 +359,11 @@ def main():
 
     ref_preset = pu.load_preset(args.ref_preset)
     ref_dialects, ref_char_freq = load_ref_dialects(args.ref_dir, ref_preset, exclude_stem=args.input.stem)
+    if args.holes and not ref_char_freq:
+        ap.error(
+            f"--holes: no usable sister-dialect rows loaded from {args.ref_dir} "
+            f"(expected 2-column MCPDict-style or standard character-table TSVs in that directory)."
+        )
     n_ref_d, ref_eval = build_ref_predictor(rows, ref_dialects)
     vis = VisualMatcher(enabled=not args.no_visual, font_path=args.font)
 
