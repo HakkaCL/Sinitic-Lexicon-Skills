@@ -118,5 +118,34 @@ class ExpandFreeVariantsTest(unittest.TestCase):
         self.assertTrue(out.exists())
 
 
+class FontFaceTest(unittest.TestCase):
+    """A .ttc face without CJK coverage made every bitmap blank, silently killing Tier1B."""
+
+    def test_picker_selects_a_face_that_renders_cjk(self):
+        sys.path.insert(0, str(ROOT / "shared"))
+        sys.path.insert(0, str(AUDIT.parent))
+        try:
+            import audit_char_table as A
+        except Exception as exc:  # numpy/Pillow missing
+            self.skipTest(f"visual engine deps unavailable: {exc}")
+        vm = A.VisualMatcher(enabled=True)
+        if not vm.enabled:
+            self.skipTest("no CJK font available on this machine")
+        for ch in "東國五華":
+            self.assertIsNotNone(vm.vec(ch), f"{ch} rendered blank")
+        self.assertGreater(vm.sim("己", "已"), 0.65)
+
+
+class Tier2bTest(unittest.TestCase):
+    """High-surprisal readings on common syllables used to be dropped without a trace."""
+
+    def test_report_header_exposes_tier2b(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "audit.tsv"
+            r = run(AUDIT, "--input", SAMPLE_CHARS, "--out", out, "--no-visual")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("Tier2b=", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

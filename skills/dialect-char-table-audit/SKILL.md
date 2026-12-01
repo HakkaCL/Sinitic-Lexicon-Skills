@@ -55,7 +55,8 @@ Review `audit_report.tsv` strictly top-down:
 1. **`Tier1A` (Single-step OCR phonetic transition)** — highest precision. Catches dropped aspiration (`p`/`pʰ`), adjacent tone misreads, checked-coda tone mismatches, and confusable initials/codas. Verify against source scan/page immediately.
 2. **`Tier1B` (Visual similarity × homophone slot recall)** — catches visually confusable OCR character errors (e.g. `己/已/巳`, `未/末`, `戌/戊`) by rendering 28×28 Songti bitmaps and querying missing homophones from Guangyun.
 3. **`Tier2` (Hapax high-surprisal syllable)** — syllables appearing only once in the entire table with high Middle Chinese surprisal; often OCR typos or corrupted finals.
-4. **`Tier3` (Guangyun + sister-dialect double veto)** — flagged only when both Middle Chinese EM and ≥5 sister dialects reject the entry. Inspect for genuine colloquial/substratum readings before modifying.
+4. **`Tier2b` (High surprisal on a common syllable)** — the same 7.5 surprisal bar as Tier2, but the syllable occurs elsewhere in the table, which Tier2 skips. Whole-syllable substitutions (one reading replaced by an unrelated one) land here. Low precision and high volume: expect roughly 1.5% of rows on a 4,000-row table. Treat as a review queue, never as a verdict.
+5. **`Tier3` (Guangyun + sister-dialect double veto)** — flagged only when both Middle Chinese EM and ≥5 sister dialects reject the entry. Inspect for genuine colloquial/substratum readings before modifying.
 
 ### Step 4: Apply dictionary-specific OCR proofing checks
 

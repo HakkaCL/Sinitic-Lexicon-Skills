@@ -286,6 +286,39 @@ def confusable_edits(ini, fin, tone, valid_inis, valid_fins, valid_tones, preset
     return cands
 
 
+FONT_PROBE = "東國語音韻學廣韻方言"
+
+
+def pick_face(path, np, Image, ImageDraw, ImageFont, max_faces=8):
+    """Return the face that actually renders CJK glyphs, or None.
+
+    .ttc collections expose several faces and index 0 is often one without CJK
+    coverage: every bitmap comes out blank, every similarity collapses to 0.0,
+    and Tier 1B silently never fires while still reporting visual=True.
+    """
+    best, best_hits, misses = None, 0, 0
+    for idx in range(max_faces):
+        try:
+            font = ImageFont.truetype(str(path), 24, index=idx)
+        except Exception:
+            misses += 1
+            if misses >= 2:
+                break
+            continue
+        misses = 0
+        hits = 0
+        for ch in FONT_PROBE:
+            img = Image.new("L", (28, 28), 0)
+            ImageDraw.Draw(img).text((2, 1), ch, fill=255, font=font)
+            if float(np.linalg.norm(np.asarray(img, dtype=np.float32) / 255.0)) >= 1e-6:
+                hits += 1
+        if hits > best_hits:
+            best, best_hits = font, hits
+        if hits == len(FONT_PROBE):
+            break
+    return best if best_hits >= max(2, len(FONT_PROBE) // 2) else None
+
+
 class VisualMatcher:
     def __init__(self, enabled=True, font_path=None):
         self.enabled = False
@@ -300,7 +333,9 @@ class VisualMatcher:
                 return
             self.np = np
             self.Image, self.ImageDraw = Image, ImageDraw
-            self.font = ImageFont.truetype(str(fp), 24)
+            self.font = pick_face(fp, np, Image, ImageDraw, ImageFont)
+            if self.font is None:
+                return
             self.enabled = True
         except Exception:
             self.enabled = False
@@ -453,6 +488,12 @@ def main():
         if syl_cnt[pron] == 1 and tot >= 7.5:
             counts["Tier2_孤島音節"] += 1
             audit_rows.append(("Tier2", "孤島音節", ch, pron, "", best_g["pos"], f"{tot:.1f}", ref_str, r["source"], r["note"]))
+        elif tot >= 7.5:
+            # Tier 2b: same surprisal bar, but the syllable is common enough that
+            # Tier 2 skips it. Whole-syllable substitutions land here and were
+            # previously dropped without a trace.
+            counts["Tier2b_常見音節高驚奇"] += 1
+            audit_rows.append(("Tier2b", "高驚奇·常見音節", ch, pron, "", best_g["pos"], f"{tot:.1f}", ref_str, r["source"], r["note"]))
 
         # Tier 3: Guangyun + sister double veto
         if tot >= 9.5 and n_ref >= 5 and a_ok == 0 and (i_ok / n_ref <= 0.15 or c_ok / n_ref <= 0.15):
@@ -464,12 +505,13 @@ def main():
                 f"{tot:.1f} (i{si:.1f}/f{sf:.1f}/t{st:.1f})", ref_str, r["source"], r["note"],
             ))
 
-    tier_ord = {"Tier1A": 0, "Tier1B": 1, "Tier2": 2, "Tier3": 3}
+    tier_ord = {"Tier1A": 0, "Tier1B": 1, "Tier2": 2, "Tier2b": 3, "Tier3": 4}
     audit_rows.sort(key=lambda x: (tier_ord[x[0]], -float(x[6].split("-")[0].split()[0])))
 
     print(f"=== {args.input.name} ({len(rows):,} rows, preset={preset['name']}, refs={n_ref_d}, visual={vis.enabled}) ===")
     print(f"  Tier1A={counts['Tier1A_OCR音標躍遷']}  Tier1B={counts['Tier1B_視覺形近錯字']}  "
-          f"Tier2={counts['Tier2_孤島音節']}  Tier3={counts['Tier3_廣韻姊妹雙否']}  Total={len(audit_rows)}")
+          f"Tier2={counts['Tier2_孤島音節']}  Tier2b={counts['Tier2b_常見音節高驚奇']}  "
+          f"Tier3={counts['Tier3_廣韻姊妹雙否']}  Total={len(audit_rows)}")
     for row in audit_rows[:10]:
         print("  ", " | ".join(row[:7]))
 
