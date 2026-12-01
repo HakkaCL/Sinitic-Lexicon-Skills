@@ -294,6 +294,15 @@ def main():
 
     preset = pu.load_preset(args.preset)
     engines = [e.strip().upper() for e in args.engines.split(",") if e.strip()]
+    valid_engines = {"E0", "E1", "E2", "E3", "E4"}
+    unknown_engines = [e for e in engines if e not in valid_engines]
+    if unknown_engines:
+        ap.error(f"Unknown engine(s) in --engines: {unknown_engines}. Valid values: {sorted(valid_engines)}")
+    if args.data_dir and not args.data_dir.exists():
+        ap.error(f"--data-dir directory not found: {args.data_dir}")
+    for sp in args.sister_words or []:
+        if not sp.exists():
+            ap.error(f"--sister-words file not found: {sp}")
     char_prons, char_hom_lists, char_cat, char_hom_wcnt, has_hom_col = load_char_lexicon(args.chars)
     if args.expand_free_variants and not has_hom_col:
         ap.error(
@@ -306,11 +315,14 @@ def main():
 
     gy_lookup = None
     if "E4" in engines:
-        try:
-            ddir = pu.resolve_data_dir(args.data_dir)
-            _, gy_lookup = pu.load_guangyun(ddir, pu.load_variants(ddir))
-        except FileNotFoundError as exc:
-            print(f"[warn] Skipping E4: {exc}", file=sys.stderr)
+        if _MAND_PHRASES is None:
+            print("[warn] Skipping E4: pypinyin is not installed (`pip install pypinyin`).", file=sys.stderr)
+        else:
+            try:
+                ddir = pu.resolve_data_dir(args.data_dir)
+                _, gy_lookup = pu.load_guangyun(ddir, pu.load_variants(ddir))
+            except FileNotFoundError as exc:
+                print(f"[warn] Skipping E4: {exc}", file=sys.stderr)
 
     dis = PolyphoneDisambiguator(
         preset, char_prons, char_hom_lists, char_cat, char_hom_wcnt,
@@ -320,6 +332,7 @@ def main():
     # Load raw words
     raw_entries = []
     locked_for_e2 = []
+    bad_lock_rows = []
     with args.words.open(encoding="utf-8", newline="") as f:
         rd = csv.DictReader(f, delimiter="\t")
         fns = rd.fieldnames or []
@@ -343,8 +356,16 @@ def main():
                             locks[i] = opts
                             if len(opts) == 1:
                                 locked_for_e2.append((w_clean, i, hz[i], opts[0]))
+                else:
+                    bad_lock_rows.append((w, r[lk_col].strip()))
             raw_entries.append((w, hz, w_clean, locks, (r.get(reg_col) or "").strip() if reg_col else "",
                                 (r.get(src_col) or "詞表").strip() if src_col else "詞表"))
+    if bad_lock_rows:
+        sample = ", ".join(f"{w} ({lk})" for w, lk in bad_lock_rows[:5])
+        print(
+            f"[warn] Ignored {len(bad_lock_rows)} row(s) with mismatched 鎖定讀音 syllable count: {sample}",
+            file=sys.stderr,
+        )
 
     if "E2" in engines:
         dis.fit_e2_bootstrap(locked_for_e2)

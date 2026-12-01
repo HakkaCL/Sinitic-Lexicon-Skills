@@ -56,7 +56,11 @@ def main():
         if dst.name.startswith("_"):
             errors.append(f"Forbidden private work filename in export: {item['dst']}")
         if src.suffix.lower() == ".tsv":
-            header = src.read_text(encoding="utf-8").splitlines()[0].split("\t")
+            lines = src.read_text(encoding="utf-8").splitlines()
+            if not lines:
+                errors.append(f"Empty TSV file in export: {item['src']}")
+                continue
+            header = lines[0].split("\t")
             for col in header:
                 if any(bad in col.lower() for bad in FORBIDDEN_COL_SUBSTRS):
                     errors.append(f"Forbidden column '{col}' in {item['src']}")
@@ -68,6 +72,18 @@ def main():
     if not any(n.startswith("LICENSE") for n in dst_names):
         errors.append("Release manifest must include a LICENSE* file")
 
+    # Pre-flight check for stray private underscore files already in release-root
+    # (outside clean_dirs that will be wiped) so --dry-run catches them before any rmtree.
+    clean_dir_paths = [(rel / d).resolve() for d in cfg.get("clean_dirs", [])]
+    if rel.exists():
+        for p in sorted(rel.rglob("_*")):
+            if ".git" in p.parts:
+                continue
+            rp = p.resolve()
+            if any(rp == cd or cd in rp.parents for cd in clean_dir_paths):
+                continue
+            errors.append(f"Existing leaked underscore file in release-root (outside clean_dirs): {p.relative_to(rel)}")
+
     if errors:
         print("RELEASE VALIDATION FAILED:", file=sys.stderr)
         for e in errors:
@@ -76,6 +92,11 @@ def main():
 
     if args.dry_run:
         print(f"[dry-run] Validated {len(pairs)} files cleanly.")
+        for d in cfg.get("clean_dirs", []):
+            target_d = rel / d
+            if target_d.exists():
+                n_existing = sum(1 for x in target_d.rglob("*") if x.is_file())
+                print(f"[dry-run] Would delete clean_dir '{d}' ({n_existing} existing file(s)) before copying.")
         return
 
     for d in cfg.get("clean_dirs", []):

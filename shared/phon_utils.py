@@ -198,7 +198,9 @@ def phon_sim(r1: str, r2: str, preset: dict, r2_preset: dict = None) -> float:
 
 def resolve_data_dir(user_dir: Path = None) -> Path:
     """Locate open phonological data directory (廣韻.csv, yitizi.txt, STCharacters.txt)."""
-    if user_dir and user_dir.exists():
+    if user_dir is not None:
+        if not user_dir.exists():
+            raise FileNotFoundError(f"Specified --data-dir does not exist: {user_dir}")
         return user_dir
     if DEFAULT_CACHE.exists():
         return DEFAULT_CACHE

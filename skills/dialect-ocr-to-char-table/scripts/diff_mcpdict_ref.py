@@ -86,8 +86,19 @@ def search_catalog(meta: dict, query: str = "", subgroup: str = ""):
 
 
 def load_char_readings(path: Path, preset: dict, is_mcpdict: bool = False):
-    """Load char -> list of (pron, ini, fin, coda, tone, note)."""
+    """Load char -> list of (pron, ini, fin, coda, tone, note).
+
+    In MCPDict mode, auto-detects whether the TSV has a standard header row (`#字`/`字`/`char`)
+    or is a raw 2-column MCPDict export so header rows are never misparsed as characters.
+    """
     out = defaultdict(list)
+    if is_mcpdict:
+        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+        if not lines:
+            return out
+        first_cols = lines[0].split("\t")
+        if any(k in first_cols for k in ("#字", "字", "char", "hanzi")):
+            is_mcpdict = False
     with path.open(encoding="utf-8", newline="") as f:
         if is_mcpdict:
             for line in f:
@@ -170,6 +181,12 @@ def run_diff(args):
         return None, None
 
     shared_n, ini_map, coda_map, tone_map = learn_correspondence(ours, ref)
+    if not ini_map and not coda_map and not tone_map:
+        print(
+            f"[warn] Too few shared monophonic calibration chars (shared={shared_n}) to learn "
+            f"initial/coda/tone correspondences; MISMATCH_HIGH/1DIM counts will stay 0.",
+            file=sys.stderr,
+        )
     asp_pairs = {frozenset(p) for p in our_preset.get("aspiration_pairs", [])}
 
     mismatches = []
@@ -281,6 +298,11 @@ def main() -> None:
     ap.add_argument("--data-dir", type=Path, help="Open data dir with yitizi / common_chars.txt")
     ap.add_argument("--out", type=Path, help="Output 3-bucket diff TSV")
     args = ap.parse_args()
+
+    if args.mcpdict_dir and not args.mcpdict_dir.exists():
+        ap.error(f"--mcpdict-dir directory not found: {args.mcpdict_dir}")
+    if args.data_dir and not args.data_dir.exists():
+        ap.error(f"--data-dir directory not found: {args.data_dir}")
 
     if args.search or args.subgroup:
         meta = load_mcpdict_meta(args.mcpdict_dir, args.fetch_online)

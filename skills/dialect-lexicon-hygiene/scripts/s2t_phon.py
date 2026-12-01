@@ -170,11 +170,36 @@ def main():
     ap.add_argument("--out", required=True, type=Path, help="Output Traditional word TSV")
     args = ap.parse_args()
 
+    if _S2T is None:
+        ap.error(
+            "opencc-python-reimplemented is required for s2t_phon.py "
+            "(without it, Simplified characters are left unconverted). "
+            "Install via `pip install opencc-python-reimplemented`."
+        )
+    if args.chars and not args.chars.exists():
+        ap.error(f"--chars file not found: {args.chars}")
+    if args.overrides and not args.overrides.exists():
+        ap.error(f"--overrides file not found: {args.overrides}")
+    if args.data_dir and not args.data_dir.exists():
+        ap.error(f"--data-dir directory not found: {args.data_dir}")
+
     st_cands = {}
-    try:
-        st_cands = load_st_cands(pu.resolve_data_dir(args.data_dir))
-    except FileNotFoundError:
-        pass
+    if args.chars or args.data_dir:
+        try:
+            ddir = pu.resolve_data_dir(args.data_dir)
+        except FileNotFoundError as exc:
+            ap.error(str(exc))
+        st_cands = load_st_cands(ddir)
+        if not st_cands:
+            ap.error(
+                f"Missing or empty STCharacters.txt in {ddir}: phonology-assisted "
+                f"disambiguation cannot run without it. Run `python3 shared/fetch_open_data.py`."
+            )
+    else:
+        try:
+            st_cands = load_st_cands(pu.resolve_data_dir(None))
+        except FileNotFoundError:
+            pass
     char_readings = load_char_readings(args.chars)
     overrides = load_overrides(args.overrides)
 
@@ -184,6 +209,13 @@ def main():
         w_col = pu.detect_column(fns, ("#詞", "詞", "word", "#word"))
         p_col = pu.detect_column(fns, ("客拼", "粵拼", "臺羅", "拼音", "讀音", "音標", "pron", "ipa"), required=False)
         rows = list(rd)
+
+    if args.chars and p_col is None:
+        print(
+            f"[warn] --chars was supplied, but {args.input.name} has no recognized pronunciation "
+            f"column in {fns}; phonological disambiguation is skipped (falling back to context/OpenCC).",
+            file=sys.stderr,
+        )
 
     changed = 0
     for r in rows:

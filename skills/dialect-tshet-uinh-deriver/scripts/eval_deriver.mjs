@@ -45,30 +45,48 @@ function parseArgs(argv) {
     heldoutFold: 0,
     json: false,
   };
+  const nextVal = (flag, idx) => {
+    if (idx + 1 >= argv.length) {
+      console.error(`[error] Missing value for ${flag}`);
+      process.exit(2);
+    }
+    return argv[idx + 1];
+  };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--deriver') args.deriver = argv[++i];
-    else if (a === '--chars') args.chars = argv[++i];
-    else if (a === '--preset') args.preset = argv[++i];
-    else if (a === '--options') args.options = argv[++i];
-    else if (a === '--char-col') args.charCol = argv[++i];
-    else if (a === '--pron-col') args.pronCol = argv[++i];
+    if (a === '--deriver') { args.deriver = nextVal(a, i); i++; }
+    else if (a === '--chars') { args.chars = nextVal(a, i); i++; }
+    else if (a === '--preset') { args.preset = nextVal(a, i); i++; }
+    else if (a === '--options') { args.options = nextVal(a, i); i++; }
+    else if (a === '--char-col') { args.charCol = nextVal(a, i); i++; }
+    else if (a === '--pron-col') { args.pronCol = nextVal(a, i); i++; }
     else if (a === '--include-simplified') args.includeSimplified = true;
-    else if (a === '--norm-pred') args.normPred.push(argv[++i]);
-    else if (a === '--norm-gold') args.normGold.push(argv[++i]);
-    else if (a === '--out-exceptions') args.outExceptions = argv[++i];
-    else if (a === '--min-residual') args.minResidual = parseInt(argv[++i], 10);
-    else if (a === '--heldout-mod') args.heldoutMod = parseInt(argv[++i], 10);
-    else if (a === '--heldout-fold') args.heldoutFold = parseInt(argv[++i], 10);
+    else if (a === '--norm-pred') { args.normPred.push(nextVal(a, i)); i++; }
+    else if (a === '--norm-gold') { args.normGold.push(nextVal(a, i)); i++; }
+    else if (a === '--out-exceptions') { args.outExceptions = nextVal(a, i); i++; }
+    else if (a === '--min-residual') { args.minResidual = parseInt(nextVal(a, i), 10); i++; }
+    else if (a === '--heldout-mod') { args.heldoutMod = parseInt(nextVal(a, i), 10); i++; }
+    else if (a === '--heldout-fold') { args.heldoutFold = parseInt(nextVal(a, i), 10); i++; }
     else if (a === '--json') args.json = true;
     else if (a === '--help' || a === '-h') {
       console.log(`Usage: node eval_deriver.mjs --deriver <file.js> [--chars <table.tsv>] [--preset <name|json>] [--options '<json>'] [--out-exceptions <file.tsv>] [--min-residual 4] [--norm-pred 'regex=repl'] [--norm-gold 'regex=repl'] [--heldout-mod 5 --heldout-fold 0] [--json]`);
       process.exit(0);
+    } else {
+      console.error(`[error] Unknown argument: ${a}`);
+      process.exit(2);
     }
   }
   if (!args.deriver) {
     console.error('[error] --deriver <path/to/deriver.js> is required.');
     process.exit(1);
+  }
+  if (Number.isNaN(args.minResidual) || Number.isNaN(args.heldoutMod) || Number.isNaN(args.heldoutFold)) {
+    console.error('[error] --min-residual, --heldout-mod, and --heldout-fold must be integers.');
+    process.exit(2);
+  }
+  if (args.heldoutMod > 1 && (args.heldoutFold < 0 || args.heldoutFold >= args.heldoutMod)) {
+    console.error(`[error] --heldout-fold (${args.heldoutFold}) must satisfy 0 <= fold < heldout-mod (${args.heldoutMod}).`);
+    process.exit(2);
   }
   return args;
 }
@@ -148,8 +166,8 @@ function detectCol(headers, cands, required = true) {
 function loadCharTable(tsvPath, charCol, pronCol, includeSimplified) {
   const lines = fs.readFileSync(tsvPath, 'utf8').trim().split(/\r?\n/);
   const headers = lines[0].split('\t').map(s => s.trim());
-  const ci = charCol ? headers.indexOf(charCol) : detectCol(headers, ['#字', '字', 'char', '#char']);
-  const pi = pronCol ? headers.indexOf(pronCol) : detectCol(headers, ['客拼', '粵拼', '臺羅', '拼音', '讀音', '音標', 'pron', 'ipa']);
+  const ci = charCol ? detectCol(headers, [charCol]) : detectCol(headers, ['#字', '字', 'char', '#char']);
+  const pi = pronCol ? detectCol(headers, [pronCol]) : detectCol(headers, ['客拼', '粵拼', '臺羅', '拼音', '讀音', '音標', 'pron', 'ipa']);
   const fi = detectCol(headers, ['字形', 'script'], false);
   const map = new Map();
   for (let i = 1; i < lines.length; i++) {
@@ -330,7 +348,7 @@ function main() {
   if (args.outExceptions) {
     fs.mkdirSync(path.dirname(path.resolve(args.outExceptions)), { recursive: true });
     const header = '#字\t音韻地位\t攝\t推導音\t詞典實讀\t差異類型\n';
-    const body = exceptions.map(r => r.join('\t')).join('\n') + '\n';
+    const body = exceptions.length ? exceptions.map(r => r.join('\t')).join('\n') + '\n' : '';
     fs.writeFileSync(args.outExceptions, header + body, 'utf8');
   }
 

@@ -33,18 +33,19 @@ import phon_utils as pu
 KANGXI_OR_PUA = re.compile(r"[\u2e80-\u2fdf\ue000-\uf8ff]")
 
 
-def load_kv_tsv(path: Path, key_cols: int = 1):
+def load_kv_tsv(path: Path, key_cols: int = 1, require_val: bool = True):
     """Load a declarative TSV patch table (ignoring blank/# comment lines)."""
     out = {}
     if not path or not path.exists():
         return out
+    min_cols = key_cols + (1 if require_val else 0)
     with path.open(encoding="utf-8", newline="") as f:
         for idx, row in enumerate(csv.reader(f, delimiter="\t")):
             if not row or row[0].strip().startswith("#"):
                 continue
             if idx == 0 and row[0].strip() in ("原詞", "原字", "字", "old", "char", "word"):
                 continue
-            if len(row) < key_cols + 1:
+            if len(row) < min_cols:
                 continue
             key = tuple(x.strip() for x in row[:key_cols]) if key_cols > 1 else row[0].strip()
             val = tuple(x.strip() for x in row[key_cols:])
@@ -104,13 +105,23 @@ def main() -> None:
     ap.add_argument("--todo", type=Path, help="Output rejected / unaligned todo TSV")
     args = ap.parse_args()
 
+    for flag, path in (
+        ("--sister-chars", args.sister_chars),
+        ("--word-fix", args.word_fix),
+        ("--loan", args.loan),
+        ("--drop", args.drop),
+        ("--data-dir", args.data_dir),
+    ):
+        if path and not path.exists():
+            ap.error(f"{flag} path not found: {path}")
+
     preset = pu.load_preset(args.preset)
     sister_preset = pu.load_preset(args.sister_preset) if args.sister_preset else preset
     sister_prof = load_sister_profiles(args.sister_chars, sister_preset) if args.sister_chars else {}
 
     word_fix = load_kv_tsv(args.word_fix, key_cols=1)
     loan_map = load_kv_tsv(args.loan, key_cols=1)
-    drop_map = load_kv_tsv(args.drop, key_cols=2)
+    drop_map = load_kv_tsv(args.drop, key_cols=2, require_val=False)
     hit_word_fix, hit_loan, hit_drop = Counter(), Counter(), Counter()
     extra_notes = {}
 
@@ -181,7 +192,8 @@ def main() -> None:
         ch, syl = chars[0], syls[0]
         if (ch, syl) in drop_map:
             hit_drop[(ch, syl)] += 1
-            todo_rows.append(("黑名單剔除", ch, syl, line_no, drop_map[(ch, syl)][0]))
+            reason = drop_map[(ch, syl)][0] if drop_map[(ch, syl)] else ""
+            todo_rows.append(("黑名單剔除", ch, syl, line_no, reason))
             continue
         known[ch].add(syl)
         sources[(ch, syl)].add("單字詞條")
@@ -206,12 +218,16 @@ def main() -> None:
                 if not all(compat):
                     # Keep only sister-compatible positions when partially matching
                     for c, s, ok in zip(chars, syls, compat):
-                        if ok and (c, s) not in drop_map:
-                            known[c].add(s)
-                            sources[(c, s)].add("多字詞·旁證部分")
-                            votes[(c, s)] += 1
-                            examples[(c, s)][word_clean] += 1
-                            line_refs[(c, s)].append(line_no)
+                        if not ok:
+                            continue
+                        if (c, s) in drop_map:
+                            hit_drop[(c, s)] += 1
+                            continue
+                        known[c].add(s)
+                        sources[(c, s)].add("多字詞·旁證部分")
+                        votes[(c, s)] += 1
+                        examples[(c, s)][word_clean] += 1
+                        line_refs[(c, s)].append(line_no)
                     todo_rows.append(("部分不合旁證", word_clean, " ".join(syls), line_no, gloss))
                     continue
 

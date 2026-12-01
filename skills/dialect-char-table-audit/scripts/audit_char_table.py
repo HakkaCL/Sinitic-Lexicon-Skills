@@ -40,8 +40,8 @@ def load_target_rows(path: Path, preset: dict, char_col=None, pron_col=None, for
     with path.open(encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f, delimiter="\t")
         fns = reader.fieldnames or []
-        c_col = char_col or pu.detect_column(fns, ("#字", "字", "char", "hanzi", "#char"))
-        p_col = pron_col or pu.detect_column(fns, ("客拼", "粵拼", "臺羅", "拼音", "讀音", "音標", "pron", "ipa", "reading"))
+        c_col = pu.detect_column(fns, (char_col,)) if char_col else pu.detect_column(fns, ("#字", "字", "char", "hanzi", "#char"))
+        p_col = pu.detect_column(fns, (pron_col,)) if pron_col else pu.detect_column(fns, ("客拼", "粵拼", "臺羅", "拼音", "讀音", "音標", "pron", "ipa", "reading"))
         fm_col = form_col or pu.detect_column(fns, ("字形", "script", "form"), required=False)
         src_col = pu.detect_column(fns, ("來源", "source"), required=False)
         note_col = pu.detect_column(fns, ("註釋", "注釋", "note"), required=False)

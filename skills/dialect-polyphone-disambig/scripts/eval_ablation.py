@@ -35,16 +35,25 @@ def main():
     ap.add_argument("--prior-ratio", type=float, default=10.0, help="Ratio threshold for E3 (default: 10.0)")
     args = ap.parse_args()
 
+    if args.data_dir and not args.data_dir.exists():
+        ap.error(f"--data-dir directory not found: {args.data_dir}")
+    for sp in args.sister_words or []:
+        if not sp.exists():
+            ap.error(f"--sister-words file not found: {sp}")
+
     preset = pu.load_preset(args.preset)
     char_prons, char_hom_lists, char_cat, char_hom_wcnt, _ = dw.load_char_lexicon(args.chars)
     sister_words = dw.load_sister_word_tables(args.sister_words, preset)
 
     gy_lookup = None
-    try:
-        ddir = pu.resolve_data_dir(args.data_dir)
-        _, gy_lookup = pu.load_guangyun(ddir, pu.load_variants(ddir))
-    except FileNotFoundError:
-        pass
+    if dw._MAND_PHRASES is None:
+        print("[warn] Skipping E4 in ablation: pypinyin is not installed (`pip install pypinyin`).", file=sys.stderr)
+    else:
+        try:
+            ddir = pu.resolve_data_dir(args.data_dir)
+            _, gy_lookup = pu.load_guangyun(ddir, pu.load_variants(ddir))
+        except FileNotFoundError as exc:
+            print(f"[warn] Skipping E4 in ablation: {exc}", file=sys.stderr)
 
     dis = dw.PolyphoneDisambiguator(
         preset, char_prons, char_hom_lists, char_cat, char_hom_wcnt,
