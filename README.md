@@ -2,7 +2,7 @@
 
 面向漢語方言計算語言學的通用 **Agent Skills ＋ 可執行 CLI 套件**（相容 Antigravity Plugin、Open Agent Skills、Claude Code、Codex 與獨立 Python 命令列）。
 
-這套工具從建置 **9 點客家話字音表（59,067 條）** 與 **8 點客家話詞音表（116,963 條）** 的實戰中提煉並徹底通用化，核心演算法採**無監督《廣韻》EM、跨點無監督對齊與配置化音系預設（Preset）**，可直接套用於**粵語、閩語、客語、吳語、贛語、湘語、晉語與官話方言**的字表校勘與詞表建庫。
+這套工具從建置 **10 點客家話字音表（64,855 條）** 與 **8 點客家話詞音表（116,963 條）** 的實戰中提煉並徹底通用化，核心演算法採**無監督《廣韻》EM、跨點無監督對齊與配置化音系預設（Preset）**，可直接套用於**粵語、閩語、客語、吳語、贛語、湘語、晉語與官話方言**的字表校勘與詞表建庫。
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 實戰基準數據（Benchmarks）
 
-在公開的 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（9 點 59,067 條）與 [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（8 點 116,963 條）上的實證表現：
+在公開的 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（10 點 64,855 條）與 [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（8 點 116,963 條）上的實證表現：
 
 - **紙本 OCR 轉字音表與 MCPDict 診斷比對（`dialect-ocr-to-char-table`）**：覆蓋同音字表、HTML 聲韻調大表、單點詞典與多點合編詞典四大文獻體例，內建 HTML 錯欄檢測、`y-`/`w-` 介音防線、帶命中斷言的宣告式勘誤、MCPDict 無監督三桶診斷比對與保護 `体`/`宁` 的冪等繁簡雙形展開。
 - **字表多引擎校錯（`dialect-char-table-audit`）**：於多本 OCR 詞典／同音字表中自動揪出送氣漏標、入聲配舒聲調、形近錯字（如 `己/已/巳`、`碑/碎`、`襖/祆`），並將高置信度單步音標錯漏（Tier 1A）壓至 0。
