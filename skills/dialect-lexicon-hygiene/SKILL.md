@@ -39,7 +39,7 @@ Validate word-table formatting, reverse-check every syllable position against th
 python3 ./scripts/audit_word_char.py \
   --chars path/to/dialect_chars.tsv \
   --words path/to/dialect_words.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out-audit word_char_audit.tsv
 ```
 

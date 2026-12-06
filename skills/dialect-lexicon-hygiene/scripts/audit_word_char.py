@@ -12,7 +12,7 @@ Checks:
 
 Usage:
   python3 audit_word_char.py --chars dialect_chars.tsv --words dialect_words.tsv \
-      --preset hakka_taiwan --out-audit audit.tsv
+      --preset hpp --out-audit audit.tsv
 """
 
 import argparse

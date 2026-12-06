@@ -1,44 +1,44 @@
 {
   "name": "hakka_taiwan",
-  "description": "Taiwanese Hakka Romanization (客拼) with 1-8 tones (supports Meixian, Dabu, Xingning, Changting, Huiyang, Huidong, Shenzhen Bao'an, Hong Kong NT).",
+  "description": "Taiwanese Hakka Romanization (臺灣客拼 / 教育部《客家語拼音方案》) with 1-8 tones for Sixian, Hailu, Dabu, Raoping, Zhao'an, and South Sixian.",
   "mode": "romanization",
   "initials": [
-    "ng", "zh", "ch", "sh", "rh",
+    "ng", "zh", "ch", "sh", "rh", "bb",
     "b", "p", "m", "f", "v", "d", "t", "n", "l",
-    "g", "k", "h", "z", "c", "s", "j", "q", "x", "y"
+    "g", "k", "h", "z", "c", "s", "j", "q", "x", "r"
   ],
   "initial_classes": {
-    "b": "P", "p": "P", "d": "T", "t": "T", "g": "K", "k": "K",
+    "b": "P", "p": "P", "bb": "P", "d": "T", "t": "T", "g": "K", "k": "K",
     "z": "TS", "c": "TS", "zh": "TS", "ch": "TS", "j": "TS", "q": "TS",
     "s": "S", "sh": "S", "x": "H", "h": "H",
     "m": "M", "n": "N", "l": "N", "ng": "NG", "f": "F", "v": "V",
-    "rh": "Z", "y": "Z", "": "Z"
+    "rh": "Z", "r": "Z", "": "Z"
   },
   "place_of_articulation": {
-    "b": "唇", "p": "唇", "m": "唇", "f": "唇", "v": "唇",
-    "g": "牙喉", "k": "牙喉", "ng": "牙喉", "h": "牙喉", "x": "牙喉", "y": "牙喉", "": "牙喉"
+    "b": "唇", "p": "唇", "bb": "唇", "m": "唇", "f": "唇", "v": "唇",
+    "g": "牙喉", "k": "牙喉", "ng": "牙喉", "h": "牙喉", "x": "牙喉", "r": "牙喉", "": "牙喉"
   },
   "aspirated_initials": ["p", "t", "k", "c", "ch", "q"],
-  "voiced_initials": [],
-  "sonorant_initials": ["m", "n", "l", "ng", "v", "rh", "y", ""],
+  "voiced_initials": ["bb", "v", "rh"],
+  "sonorant_initials": ["m", "n", "l", "ng", "bb", "v", "rh", "r", ""],
   "aspiration_pairs": [["b", "p"], ["d", "t"], ["g", "k"], ["z", "c"], ["zh", "ch"], ["j", "q"]],
   "confusable_initials": [
-    ["n", "l"], ["n", "ng"], ["m", "n"], ["f", "h"], ["v", "f"], ["v", ""],
-    ["z", "zh"], ["c", "ch"], ["s", "sh"], ["y", ""], ["ng", ""], ["h", ""],
+    ["n", "l"], ["n", "ng"], ["m", "n"], ["f", "h"], ["v", "f"], ["v", ""], ["b", "bb"],
+    ["z", "zh"], ["c", "ch"], ["s", "sh"], ["r", ""], ["r", "rh"], ["ng", ""], ["h", ""],
     ["z", "s"], ["c", "s"], ["d", "l"], ["g", "h"], ["k", "h"], ["b", "m"], ["p", "f"]
   ],
-  "stop_codas": ["b", "d", "g", "p", "t", "k"],
-  "nasal_codas": ["m", "n", "ng"],
+  "stop_codas": ["b", "d", "g"],
+  "nasal_codas": ["m", "n", "ng", "nn"],
   "confusable_codas": [["m", "n"], ["n", "ng"], ["m", "ng"], ["b", "d"], ["d", "g"], ["b", "g"]],
   "confusable_vowels": [
     ["e", "a"], ["e", "i"], ["e", "ee"], ["e", "er"], ["o", "u"], ["o", "oo"], ["i", "ii"],
     ["iu", "u"], ["iu", "eu"], ["an", "en"], ["ang", "ong"], ["ong", "ung"],
     ["og", "ug"], ["in", "un"], ["id", "ud"]
   ],
-  "syllabic_finals": ["m", "n", "ng", "v"],
+  "syllabic_finals": ["m", "n", "ng"],
   "tone_rules": {
     "checked_tones": ["7", "8"],
-    "ping_yin": ["1"], "ping_yang": ["2"],
+    "ping_yin": ["1", "1c"], "ping_yang": ["2"],
     "shang_yin": ["3"], "shang_yang": ["1", "3", "5"],
     "qu_yin": ["5"], "qu_yang": ["3", "5", "6"],
     "ru_yin": ["7"], "ru_yang": ["8"]

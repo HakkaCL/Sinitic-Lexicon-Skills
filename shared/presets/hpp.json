@@ -1,0 +1,60 @@
+{
+  "name": "hpp",
+  "description": "Hakka Pinyin Plus (擴展客家語拼音方案 / 擴展客拼，H++) with 1-8 tones (pan-Hakka phonemic romanization supporting Mainland, Hong Kong, and Taiwan Hakka varieties).",
+  "mode": "romanization",
+  "initials": [
+    "zh", "ch", "sh", "rh", "ng", "nj", "bb", "dd", "gg", "gh",
+    "zz", "jj", "hh", "sl", "th",
+    "b", "p", "m", "f", "v", "d", "t", "n", "l", "r",
+    "g", "k", "h", "z", "c", "s", "j", "q", "x", "'"
+  ],
+  "initial_classes": {
+    "b": "P", "p": "P", "bb": "P",
+    "d": "T", "t": "T", "dd": "T",
+    "g": "K", "k": "K", "gg": "K",
+    "z": "TS", "c": "TS", "zh": "TS", "ch": "TS", "j": "TS", "q": "TS", "zz": "TS", "jj": "TS",
+    "s": "S", "sh": "S", "sl": "S", "th": "S",
+    "x": "H", "h": "H", "gh": "H", "hh": "H",
+    "m": "M", "n": "N", "l": "N", "ng": "NG", "nj": "NG",
+    "f": "F", "v": "V",
+    "rh": "Z", "r": "Z", "'": "Z", "": "Z"
+  },
+  "place_of_articulation": {
+    "b": "唇", "p": "唇", "bb": "唇", "m": "唇", "f": "唇", "v": "唇",
+    "g": "牙喉", "k": "牙喉", "gg": "牙喉", "ng": "牙喉",
+    "h": "牙喉", "gh": "牙喉", "hh": "牙喉", "x": "牙喉", "r": "牙喉", "'": "牙喉", "": "牙喉"
+  },
+  "aspirated_initials": ["p", "t", "k", "c", "ch", "q"],
+  "voiced_initials": ["bb", "dd", "gg", "zz", "jj", "gh", "hh", "v", "rh"],
+  "sonorant_initials": ["m", "n", "l", "ng", "nj", "bb", "v", "rh", "r", ""],
+  "aspiration_pairs": [["b", "p"], ["d", "t"], ["g", "k"], ["z", "c"], ["zh", "ch"], ["j", "q"]],
+  "confusable_initials": [
+    ["n", "l"], ["n", "ng"], ["n", "nj"], ["ng", "nj"], ["m", "n"],
+    ["f", "h"], ["v", "f"], ["v", ""],
+    ["z", "zh"], ["c", "ch"], ["s", "sh"], ["s", "sl"], ["l", "sl"], ["s", "th"], ["t", "th"],
+    ["ng", ""], ["h", ""], ["r", ""], ["r", "rh"], ["'", ""],
+    ["z", "s"], ["c", "s"], ["d", "l"], ["g", "h"], ["k", "h"], ["b", "m"], ["p", "f"],
+    ["b", "bb"], ["d", "dd"], ["g", "gg"], ["g", "gh"], ["h", "gh"], ["h", "hh"], ["z", "zz"], ["j", "jj"]
+  ],
+  "stop_codas": ["b", "d", "g", "h"],
+  "nasal_codas": ["m", "n", "ng", "nn"],
+  "confusable_codas": [
+    ["m", "n"], ["n", "ng"], ["m", "ng"],
+    ["b", "d"], ["d", "g"], ["b", "g"], ["g", "h"], ["d", "h"]
+  ],
+  "confusable_vowels": [
+    ["e", "a"], ["e", "i"], ["e", "ee"], ["e", "er"], ["e", "ae"], ["ae", "a"],
+    ["o", "u"], ["o", "oo"], ["o", "oe"], ["oe", "e"],
+    ["i", "ii"], ["i", "y"], ["iu", "u"], ["iu", "eu"],
+    ["an", "en"], ["ang", "ong"], ["ong", "ung"], ["og", "ug"], ["in", "un"], ["id", "ud"]
+  ],
+  "syllabic_finals": ["m", "n", "ng", "v"],
+  "tone_rules": {
+    "checked_tones": ["7", "8"],
+    "ping_yin": ["1", "1c"], "ping_yang": ["2"],
+    "shang_yin": ["3"], "shang_yang": ["1", "3", "5"],
+    "qu_yin": ["5"], "qu_yang": ["3", "5", "6"],
+    "ru_yin": ["7"], "ru_yang": ["8"]
+  },
+  "cross_dialect_tone_pairs": [["3", "5"], ["5", "6"], ["3", "6"]]
+}

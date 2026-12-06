@@ -41,7 +41,7 @@ Evaluate every engine independently on held-out gold words (e.g., words with kno
 python3 ./scripts/eval_ablation.py \
   --chars path/to/chars.tsv \
   --gold path/to/gold_words.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --sister-words path/to/sister1.tsv path/to/sister2.tsv
 ```
 
@@ -59,7 +59,7 @@ Cascade order is strictly **`E0 → E1 → E2 → E4 → E3`** (running phrase-s
 python3 ./scripts/disambig_words.py \
   --chars path/to/chars.tsv \
   --words path/to/raw_words.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --sister-words path/to/sister1.tsv \
   --engines E1,E2,E4,E3 \
   --expand-free-variants \

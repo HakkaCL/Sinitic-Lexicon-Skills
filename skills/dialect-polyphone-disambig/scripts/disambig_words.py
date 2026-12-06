@@ -10,7 +10,7 @@ Cascade order:
   E3  Dictionary homograph frequency dominance prior (>= 10:1)
 
 Usage:
-  python3 disambig_words.py --chars chars.tsv --words raw_words.tsv --preset hakka_taiwan \
+  python3 disambig_words.py --chars chars.tsv --words raw_words.tsv --preset hpp \
       --sister-words hk.tsv meixian.tsv --expand-free-variants --out out.tsv --todo todo.tsv
 """
 

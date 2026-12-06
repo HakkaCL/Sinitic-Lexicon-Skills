@@ -95,7 +95,7 @@ flowchart TD
 # 1. 首次使用先下載《廣韻》與異體字基準表
 python3 shared/fetch_open_data.py
 
-# 2. 對字表執行多引擎審計（--preset 可選 ipa_generic / hakka_taiwan / jyutping / tailo）
+# 2. 對字表執行多引擎審計（--preset 可選 ipa_generic / hpp / hakka_taiwan / jpp / jyutping / tailo）
 python3 skills/dialect-char-table-audit/scripts/audit_char_table.py \
   --input 你的字表.tsv \
   --preset ipa_generic \

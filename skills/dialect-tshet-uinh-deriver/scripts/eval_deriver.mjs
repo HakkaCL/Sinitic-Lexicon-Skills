@@ -11,7 +11,7 @@
  *
  * Usage:
  *   node eval_deriver.mjs --deriver path/to/dialect.js \
- *     [--chars path/to/chars.tsv] [--preset hakka_taiwan] \
+ *     [--chars path/to/chars.tsv] [--preset hpp] \
  *     [--options '{"文白讀":"文上白下"}'] [--out-exceptions exceptions.tsv]
  */
 
@@ -26,7 +26,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const PRESETS_DIR = path.join(REPO_ROOT, 'shared', 'presets');
 
 const SHE_ORDER = ['通', '江', '止', '遇', '蟹', '臻', '山', '效', '果', '假', '宕', '梗', '曾', '流', '深', '咸'];
-const TONE_TRAIL_RE = /([0-9][a-z]?)([\-=+*@?/\\]*)$/;
+const TONE_TRAIL_RE = /\*?([0-9]+[a-z]?)(['\-=+*@?/\\]*(?:`[0-9]+)?)$/;
 
 function parseArgs(argv) {
   const args = {

@@ -375,6 +375,149 @@ class EvalDeriverGuardsTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("NO_SUCH_COL", r.stderr)
 
+    def test_eval_deriver_accepts_hpp_preset(self):
+        out = self.tmp / "exc.tsv"
+        r = self.run_node(
+            "--deriver", self.deriver, "--chars", SAMPLE_CHARS,
+            "--preset", "hpp", "--out-exceptions", out, "--json"
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(out.exists())
+
+
+class HakkaPresetsTest(unittest.TestCase):
+    """H++ (hpp) and Taiwanese Hakka (hakka_taiwan) preset parsing and coda classification."""
+
+    def test_hpp_syllable_splitting_and_codas(self):
+        sys.path.insert(0, str(ROOT / "shared"))
+        import phon_utils as pu
+        hpp = pu.load_preset("hpp")
+        cases = [
+            ("id7", ("", "id", "7"), "stop_t"),
+            ("'iu1", ("'", "iu", "1"), "open"),
+            ("ye3", ("", "ye", "3"), "open"),
+            ("jyn1", ("j", "yn", "1"), "nas_n"),
+            ("zhye3", ("zh", "ye", "3"), "open"),
+            ("bban3", ("bb", "an", "3"), "nas_n"),
+            ("ddong2", ("dd", "ong", "2"), "nas_ng"),
+            ("slam1", ("sl", "am", "1"), "nas_m"),
+            ("njin2", ("nj", "in", "2"), "nas_n"),
+            ("ra2", ("r", "a", "2"), "open"),
+            ("gha2", ("gh", "a", "2"), "open"),
+            ("v3", ("", "v", "3"), "syl_v"),
+            ("dung1", ("d", "ung", "1"), "nas_ng"),
+            ("gug7", ("g", "ug", "7"), "stop_k"),
+            ("jih7", ("j", "ih", "7"), "stop_q"),
+            ("tiann1", ("t", "iann", "1"), "nas_v"),
+            ("uadnn8", ("", "uadnn", "8"), "stop_t"),
+            ("hiunnh7", ("h", "iunnh", "7"), "stop_q"),
+            ("liu1c", ("l", "iu", "1c"), "open"),
+            ("ngai53", ("ng", "ai", "53"), "open"),
+        ]
+        for syl, expected_split, expected_coda in cases:
+            parts = pu.split_syllable(syl, hpp)
+            self.assertEqual(parts, expected_split, f"hpp split failed for {syl}")
+            self.assertEqual(pu.coda_of(parts[1], hpp), expected_coda, f"hpp coda failed for {syl}")
+
+    def test_hakka_taiwan_syllable_splitting_and_codas(self):
+        sys.path.insert(0, str(ROOT / "shared"))
+        import phon_utils as pu
+        tw = pu.load_preset("hakka_taiwan")
+        cases = [
+            ("bbui3", ("bb", "ui", "3"), "open"),
+            ("ra2", ("r", "a", "2"), "open"),
+            ("rhin2", ("rh", "in", "2"), "nas_n"),
+            ("ye3", ("", "ye", "3"), "open"),
+            ("dung1", ("d", "ung", "1"), "nas_ng"),
+            ("gug7", ("g", "ug", "7"), "stop_k"),
+            ("tiann1", ("t", "iann", "1"), "nas_v"),
+            ("liu1c", ("l", "iu", "1c"), "open"),
+        ]
+        for syl, expected_split, expected_coda in cases:
+            parts = pu.split_syllable(syl, tw)
+            self.assertEqual(parts, expected_split, f"hakka_taiwan split failed for {syl}")
+            self.assertEqual(pu.coda_of(parts[1], tw), expected_coda, f"hakka_taiwan coda failed for {syl}")
+
+    def test_cli_tools_accept_hpp_and_hakka_taiwan(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            for preset_name in ("hpp", "hakka_taiwan"):
+                out_audit = tmp / f"audit_{preset_name}.tsv"
+                r1 = run(AUDIT, "--input", SAMPLE_CHARS, "--preset", preset_name, "--out", out_audit, "--no-visual")
+                self.assertEqual(r1.returncode, 0, r1.stderr)
+                self.assertTrue(out_audit.exists())
+
+                out_dis = tmp / f"dis_{preset_name}.tsv"
+                r2 = run(DISAMBIG, "--chars", SAMPLE_CHARS, "--words", SAMPLE_WORDS,
+                         "--preset", preset_name, "--expand-free-variants", "--out", out_dis)
+                self.assertEqual(r2.returncode, 0, r2.stderr)
+                self.assertTrue(out_dis.exists())
+
+                out_prof = tmp / f"prof_{preset_name}.md"
+                r3 = run(PROFILE_MC, "--input", SAMPLE_CHARS, "--preset", preset_name, "--out", out_prof)
+                self.assertEqual(r3.returncode, 0, r3.stderr)
+                self.assertTrue(out_prof.exists())
+
+
+class JyutpingPresetsTest(unittest.TestCase):
+    """Jyutping++ (jpp) and standard Jyutping (jyutping) preset parsing and coda/tone handling."""
+
+    def test_jpp_syllable_splitting_codas_and_tones(self):
+        sys.path.insert(0, str(ROOT / "shared"))
+        import phon_utils as pu
+        jpp = pu.load_preset("jpp")
+        cases = [
+            ("gwong2", ("gw", "ong", "2"), "nas_ng"),
+            ("ngwaa1", ("ngw", "aa", "1"), "open"),
+            ("slam1", ("sl", "am", "1"), "nas_m"),
+            ("zlaa1", ("zl", "aa", "1"), "open"),
+            ("thaa1", ("th", "aa", "1"), "open"),
+            ("ztaa1", ("zt", "aa", "1"), "open"),
+            ("sjaa1", ("sj", "aa", "1"), "open"),
+            ("njin2", ("nj", "in", "2"), "nas_n"),
+            ("bban3", ("bb", "an", "3"), "nas_n"),
+            ("ddong4", ("dd", "ong", "4"), "nas_ng"),
+            ("mbat7", ("mb", "at", "7"), "stop_t"),
+            ("ndaa1", ("nd", "aa", "1"), "open"),
+            ("nggo3", ("ngg", "o", "3"), "open"),
+            ("qa1", ("q", "a", "1"), "open"),
+            ("vaa1", ("v", "aa", "1"), "open"),
+            ("rbaa2", ("rb", "aa", "2"), "open"),
+            ("braa2", ("br", "aa", "2"), "open"),
+            ("hma1", ("hm", "a", "1"), "open"),
+            ("hm5", ("", "hm", "5"), "syl_hm"),
+            ("hng5", ("", "hng", "5"), "syl_hng"),
+            ("hlaa1", ("hl", "aa", "1"), "open"),
+            ("khaa1", ("kh", "aa", "1"), "open"),
+            ("phaa1", ("ph", "aa", "1"), "open"),
+            ("ih7", ("", "ih", "7"), "stop_q"),
+            ("ann1", ("", "ann", "1"), "nas_v"),
+            ("bign4", ("b", "ign", "4"), "nas_gn"),
+            ("gwok10", ("gw", "ok", "10"), "stop_k"),
+            ("caang*2", ("c", "aang", "2"), "nas_ng"),
+            ("caang2*", ("c", "aang", "2"), "nas_ng"),
+            ("si1'", ("s", "i", "1"), "open"),
+            ("zung1`55", ("z", "ung", "1"), "nas_ng"),
+        ]
+        for syl, expected_split, expected_coda in cases:
+            parts = pu.split_syllable(syl, jpp)
+            self.assertEqual(parts, expected_split, f"jpp split failed for {syl}")
+            self.assertEqual(pu.coda_of(parts[1], jpp), expected_coda, f"jpp coda failed for {syl}")
+
+    def test_jpp_and_jyutping_cli_tools(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            tsv = tmp / "yue.tsv"
+            tsv.write_text(
+                "#字\t粵拼\n東\tdung1\n西\tsai1\n三\tslam1\n你\tnjin5\n國\tgwok10\n",
+                encoding="utf-8",
+            )
+            for preset_name in ("jpp", "jyutping"):
+                out_audit = tmp / f"audit_{preset_name}.tsv"
+                r1 = run(AUDIT, "--input", tsv, "--preset", preset_name, "--out", out_audit, "--no-visual")
+                self.assertEqual(r1.returncode, 0, r1.stderr)
+                self.assertTrue(out_audit.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

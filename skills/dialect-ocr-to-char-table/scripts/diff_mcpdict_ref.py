@@ -29,7 +29,7 @@ Usage:
 
   # Run 3-bucket diagnostic diff against a reference MCPDict TSV
   python3 diff_mcpdict_ref.py --input my_chars.tsv --ref mcpdict_ref.tsv \
-    --preset hakka_taiwan --ref-preset ipa_generic --out mcpdict_diff.tsv
+    --preset hpp --ref-preset ipa_generic --out mcpdict_diff.tsv
 """
 
 import argparse

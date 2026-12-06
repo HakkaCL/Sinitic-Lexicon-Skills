@@ -43,7 +43,7 @@ Run `./scripts/profile_mc_rules.py` on the target dialect's character table (ide
 ```bash
 python3 ./scripts/profile_mc_rules.py \
   --input path/to/dialect_chars.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out /tmp/dialect_profile.md
 ```
 
@@ -67,7 +67,7 @@ Run `./scripts/eval_deriver.mjs` to test all 3,804 `音韻地位`, audit code hy
 node ./scripts/eval_deriver.mjs \
   --deriver path/to/dialect.js \
   --chars path/to/dialect_chars.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --options '{"文白讀":"文上白下"}' \
   --out-exceptions /tmp/dialect_exceptions.tsv
 ```

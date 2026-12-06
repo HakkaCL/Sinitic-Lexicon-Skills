@@ -7,7 +7,7 @@ multi-homograph polyphonic position, and reports precision & coverage for E1, E2
 E4 (Guangyun x Mandarin phrases_dict), and E3 (homograph frequency prior).
 
 Usage:
-  python3 eval_ablation.py --chars chars.tsv --gold gold_words.tsv --preset hakka_taiwan \
+  python3 eval_ablation.py --chars chars.tsv --gold gold_words.tsv --preset hpp \
       --sister-words sister1.tsv
 """
 

@@ -93,7 +93,7 @@ python3 skills/dialect-ocr-to-char-table/scripts/inspect_ocr_source.py \
 # 2. 從標準化詞條抽取單字字音表（附自帶範例）
 python3 skills/dialect-ocr-to-char-table/scripts/align_word_entries.py \
   --input examples/sample_ocr_entries.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out /tmp/raw_chars.tsv \
   --prov /tmp/raw_prov.tsv \
   --todo /tmp/raw_todo.tsv
@@ -105,7 +105,7 @@ python3 skills/dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py \
 python3 skills/dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py \
   --input examples/sample_char_table.tsv \
   --ref examples/sample_mcpdict_ref.tsv \
-  --preset hakka_taiwan --ref-preset ipa_generic \
+  --preset hpp --ref-preset ipa_generic \
   --out /tmp/mcpdict_diff.tsv
 
 # 4. 冪等展開繁簡雙形（保護 体／宁 等獨立繁體讀音字）

@@ -1,0 +1,86 @@
+{
+  "name": "jpp",
+  "description": "Extended Jyutping Scheme (擴展粵拼方案，Jyutping++ / J++) for pan-Yue dialects with 1-6 tones and 7/8/9/10 checked tones (-h glottal stop, -nn nasalization, -gn palatal nasal).",
+  "mode": "romanization",
+  "initials": [
+    "ngg", "ngw", "hng", "hnj",
+    "gw", "kw", "hw", "ng", "nj",
+    "zh", "ch", "sh", "zj", "cj", "sj", "zl", "cl", "sl", "zt", "ct", "th",
+    "rb", "br", "rp", "pr", "rd", "dr", "rt", "tr", "rg", "gr", "rk", "kr",
+    "rz", "zr", "rc", "cr", "rs", "sr", "rj", "jr",
+    "hm", "hn", "hl", "ph", "bh", "kh", "gh", "rh",
+    "bb", "dd", "gg", "mb", "nd",
+    "b", "p", "m", "f", "v", "d", "t", "n", "l",
+    "g", "k", "h", "w", "z", "c", "s", "j", "q", "r"
+  ],
+  "initial_classes": {
+    "b": "P", "p": "P", "bb": "P", "rb": "P", "br": "P", "rp": "P", "pr": "P",
+    "m": "M", "hm": "M", "mb": "M",
+    "f": "F", "ph": "F", "v": "V", "bh": "V", "w": "V", "hw": "V",
+    "d": "T", "t": "T", "dd": "T", "rd": "T", "dr": "T", "rt": "T", "tr": "T",
+    "n": "N", "hn": "N", "l": "N", "hl": "N", "nd": "N",
+    "g": "K", "k": "K", "gw": "K", "kw": "K", "gg": "K", "rg": "K", "gr": "K", "rk": "K", "kr": "K",
+    "ng": "NG", "hng": "NG", "ngw": "NG", "nj": "NG", "hnj": "NG", "ngg": "NG",
+    "h": "H", "kh": "H", "gh": "H", "rh": "H",
+    "z": "TS", "c": "TS", "zh": "TS", "ch": "TS", "zj": "TS", "cj": "TS",
+    "zl": "TS", "cl": "TS", "zt": "TS", "ct": "TS", "rz": "TS", "zr": "TS",
+    "rc": "TS", "cr": "TS", "rj": "TS", "jr": "TS",
+    "s": "S", "sh": "S", "sj": "S", "sl": "S", "th": "S", "rs": "S", "sr": "S",
+    "j": "Z", "q": "Z", "r": "Z", "": "Z"
+  },
+  "place_of_articulation": {
+    "b": "唇", "p": "唇", "bb": "唇", "rb": "唇", "br": "唇", "rp": "唇", "pr": "唇",
+    "m": "唇", "hm": "唇", "mb": "唇", "f": "唇", "ph": "唇", "bh": "唇", "v": "唇", "w": "唇", "hw": "唇",
+    "g": "牙喉", "k": "牙喉", "gw": "牙喉", "kw": "牙喉", "ngw": "牙喉",
+    "gg": "牙喉", "rg": "牙喉", "gr": "牙喉", "rk": "牙喉", "kr": "牙喉",
+    "ng": "牙喉", "hng": "牙喉", "ngg": "牙喉",
+    "h": "牙喉", "kh": "牙喉", "gh": "牙喉", "rh": "牙喉", "j": "牙喉", "q": "牙喉", "": "牙喉"
+  },
+  "aspirated_initials": ["p", "t", "k", "kw", "c", "ch", "cj", "cl", "ct"],
+  "voiced_initials": [
+    "bb", "dd", "gg", "rb", "br", "rd", "dr", "rg", "gr",
+    "rz", "zr", "rj", "jr", "rs", "sr", "gh", "rh", "bh", "v", "r",
+    "mb", "nd", "ngg"
+  ],
+  "sonorant_initials": [
+    "m", "n", "l", "ng", "nj", "hm", "hn", "hl", "hng", "hnj",
+    "mb", "nd", "ngg", "w", "hw", "v", "j", "r", ""
+  ],
+  "aspiration_pairs": [
+    ["b", "p"], ["d", "t"], ["g", "k"], ["gw", "kw"],
+    ["z", "c"], ["zh", "ch"], ["zj", "cj"], ["zl", "cl"], ["zt", "ct"]
+  ],
+  "confusable_initials": [
+    ["n", "l"], ["ng", ""], ["n", "nj"], ["ng", "nj"],
+    ["gw", "g"], ["kw", "k"], ["ngw", "ng"], ["hw", "h"],
+    ["f", "h"], ["v", "f"], ["v", "w"], ["w", ""], ["j", ""], ["q", ""],
+    ["z", "s"], ["c", "s"], ["s", "sl"], ["s", "th"], ["s", "sh"], ["s", "sj"], ["l", "sl"], ["t", "th"],
+    ["z", "zh"], ["c", "ch"], ["z", "zj"], ["c", "cj"], ["z", "zl"], ["c", "cl"], ["z", "zt"], ["c", "ct"],
+    ["b", "bb"], ["d", "dd"], ["g", "gg"], ["m", "mb"], ["n", "nd"], ["ng", "ngg"],
+    ["m", "hm"], ["n", "hn"], ["l", "hl"], ["ng", "hng"],
+    ["k", "kh"], ["h", "kh"], ["g", "gh"], ["h", "gh"], ["f", "ph"], ["p", "ph"],
+    ["b", "rb"], ["b", "br"], ["d", "rd"], ["d", "dr"], ["g", "rg"], ["g", "gr"]
+  ],
+  "stop_codas": ["p", "t", "k", "h"],
+  "nasal_codas": ["m", "n", "ng", "gn", "nn"],
+  "confusable_codas": [
+    ["m", "n"], ["n", "ng"], ["m", "ng"], ["ng", "gn"], ["n", "gn"],
+    ["p", "t"], ["t", "k"], ["p", "k"], ["k", "h"], ["t", "h"]
+  ],
+  "confusable_vowels": [
+    ["aa", "a"], ["aa", "ae"], ["ae", "e"], ["aa", "ea"], ["a", "ea"],
+    ["eo", "oe"], ["eo", "ea"], ["e", "ei"], ["e", "ee"],
+    ["o", "ou"], ["o", "oo"], ["o", "oa"], ["ou", "oou"], ["ou", "oau"], ["ooi", "ui"],
+    ["u", "yu"], ["y", "yu"], ["i", "e"], ["i", "ii"], ["u", "uu"], ["i", "iu"], ["u", "ui"],
+    ["an", "ang"], ["at", "ak"], ["ing", "aing"], ["ing", "ign"]
+  ],
+  "syllabic_finals": ["m", "n", "ng", "hm", "hng"],
+  "tone_rules": {
+    "checked_tones": ["1", "3", "4", "6", "7", "8", "9", "10"],
+    "ping_yin": ["1"], "ping_yang": ["4"],
+    "shang_yin": ["2"], "shang_yang": ["5"],
+    "qu_yin": ["3"], "qu_yang": ["6"],
+    "ru_yin": ["1", "3", "7", "8"], "ru_yang": ["4", "6", "9", "10"]
+  },
+  "cross_dialect_tone_pairs": [["2", "5"], ["3", "6"], ["5", "6"]]
+}

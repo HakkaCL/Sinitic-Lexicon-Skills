@@ -96,7 +96,7 @@ python3 skills/dialect-lexicon-hygiene/scripts/s2t_phon.py \
 python3 skills/dialect-lexicon-hygiene/scripts/audit_word_char.py \
   --chars examples/sample_char_table.tsv \
   --words examples/sample_word_table.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out-audit 字詞反查審計.tsv
 
 # 3. 公開庫匯出（建議先以 --dry-run 預檢，確認無誤後去掉該參數正式匯出）

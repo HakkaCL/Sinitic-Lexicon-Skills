@@ -15,7 +15,7 @@ Takes standardized extracted dictionary/gazetteer entries TSV (`word`, `syllable
      + high-frequency common-character coverage probe.
 
 Usage:
-  python3 align_word_entries.py --input entries.tsv --preset hakka_taiwan --out chars.tsv
+  python3 align_word_entries.py --input entries.tsv --preset hpp --out chars.tsv
 """
 
 import argparse

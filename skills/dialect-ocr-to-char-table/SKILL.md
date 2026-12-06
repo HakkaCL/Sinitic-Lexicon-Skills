@@ -57,7 +57,7 @@ Keep book-specific Markdown/HTML layout parsing in a thin adapter, and delegate 
 ```bash
 python3 ./scripts/align_word_entries.py \
   --input extracted_entries.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out raw_chars.tsv \
   --prov raw_provenance.tsv \
   --todo raw_todo.tsv
@@ -86,7 +86,7 @@ If a reference table exists, run the unsupervised 3-bucket diagnostic diff (auto
 python3 ./scripts/diff_mcpdict_ref.py \
   --input raw_chars.tsv \
   --ref /path/to/mcpdict/興寧.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --ref-preset ipa_generic \
   --out mcpdict_diff.tsv
 ```

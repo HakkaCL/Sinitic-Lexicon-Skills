@@ -7,7 +7,7 @@ detects surface phonotactic constraints (Stage 2 post-processing rules), and out
 structured Markdown report covering tones, initials, 16-she finals, and candidate 文/白 strata.
 
 Usage:
-  python3 profile_mc_rules.py --input dialect_chars.tsv --preset hakka_taiwan --out profile.md
+  python3 profile_mc_rules.py --input dialect_chars.tsv --preset hpp --out profile.md
 """
 
 import argparse

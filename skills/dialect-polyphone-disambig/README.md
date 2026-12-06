@@ -100,13 +100,13 @@ flowchart TD
 python3 skills/dialect-polyphone-disambig/scripts/eval_ablation.py \
   --chars examples/sample_char_table.tsv \
   --gold examples/sample_word_table.tsv \
-  --preset hakka_taiwan
+  --preset hpp
 
 # 2. 執行多引擎消歧＋自由變體兼收展開
 python3 skills/dialect-polyphone-disambig/scripts/disambig_words.py \
   --chars examples/sample_char_table.tsv \
   --words examples/sample_raw_words.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --expand-free-variants \
   --out 輸出詞表.tsv \
   --todo 待審多音詞.tsv \

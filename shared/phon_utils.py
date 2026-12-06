@@ -18,7 +18,7 @@ PRESETS_DIR = HERE / "presets"
 DEFAULT_CACHE = HERE / "cache"
 
 HANZI_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U000323af]")
-TONE_TRAIL_RE = re.compile(r"([0-9][a-z]?)([\-=+*@?/\\]*)$")
+TONE_TRAIL_RE = re.compile(r"\*?([0-9]+[a-z]?)(['\-=+*@?/\\]*(?:`[0-9]+)?)$")
 
 QINGZHUO = {}
 for _m in "幫端知精莊章見影心生書曉":
@@ -96,7 +96,7 @@ TONE_MARK_MAP = {
 
 
 def load_preset(name_or_path: str) -> dict:
-    """Load a phonological preset by built-in name (e.g. 'ipa_generic', 'hakka_taiwan', 'jyutping', 'tailo') or JSON path."""
+    """Load a phonological preset by built-in name (e.g. 'ipa_generic', 'hpp', 'hakka_taiwan', 'jpp', 'jyutping', 'tailo') or JSON path."""
     p = Path(name_or_path)
     if not p.exists():
         p = PRESETS_DIR / f"{name_or_path}.json"
@@ -104,10 +104,14 @@ def load_preset(name_or_path: str) -> dict:
         avail = sorted(x.stem for x in PRESETS_DIR.glob("*.json"))
         raise FileNotFoundError(f"Preset '{name_or_path}' not found. Available: {avail}")
     data = json.loads(p.read_text(encoding="utf-8"))
-    # Sort initials longest-first for greedy matching
+    # Sort initials and codas longest-first for greedy matching
     data["_initials_sorted"] = sorted(data.get("initials", []), key=len, reverse=True)
     data["_stop_codas"] = sorted(data.get("stop_codas", []), key=len, reverse=True)
     data["_nasal_codas"] = sorted(data.get("nasal_codas", []), key=len, reverse=True)
+    codas = [("stop", c) for c in data.get("stop_codas", [])] + [
+        ("nas", c) for c in data.get("nasal_codas", [])
+    ]
+    data["_codas_sorted"] = sorted(codas, key=lambda x: len(x[1]), reverse=True)
     data["_syllabic"] = set(data.get("syllabic_finals", []))
     data["_tone_pairs"] = {frozenset(pair) for pair in data.get("cross_dialect_tone_pairs", [])}
     return data
@@ -135,12 +139,17 @@ def coda_of(fin: str, preset: dict) -> str:
     """Normalize final coda into canonical categories (stop_p/t/k/q, nas_m/n/ng, syl_*, open)."""
     if fin in preset["_syllabic"]:
         return "syl_" + fin
-    for c in preset["_stop_codas"]:
-        if fin.endswith(c) and len(fin) > len(c):
-            norm = {"b": "p", "d": "t", "g": "k", "h": "q", "ʔ": "q", "p̚": "p", "t̚": "t", "k̚": "k"}.get(c, c)
-            return "stop_" + norm
-    for c in preset["_nasal_codas"]:
-        if fin.endswith(c) and len(fin) > len(c):
+    # Handle H++ checked nasalized finals (-bnn/-dnn/-gnn) before matching -nn
+    target = fin
+    if "nn" in preset["_nasal_codas"] and fin.endswith("nn") and len(fin) > 3:
+        stem = fin[:-2]
+        if any(stem.endswith(c) and len(stem) > len(c) for c in preset["_stop_codas"]):
+            target = stem
+    for kind, c in preset.get("_codas_sorted", []):
+        if target.endswith(c) and len(target) > len(c):
+            if kind == "stop":
+                norm = {"b": "p", "d": "t", "g": "k", "h": "q", "ʔ": "q", "p̚": "p", "t̚": "t", "k̚": "k"}.get(c, c)
+                return "stop_" + norm
             norm = {"ŋ": "ng", "nn": "nas_v"}.get(c, c)
             return "nas_" + norm if not norm.startswith("nas_") else norm
     if "̃" in fin:
@@ -177,8 +186,8 @@ def phon_sim(r1: str, r2: str, preset: dict, r2_preset: dict = None) -> float:
     else:
         score -= 2.5
 
-    v1 = re.sub(r"(?:ng|nn|[bdgmnptkŋʔh])$", "", f1).lstrip("iu") or f1
-    v2 = re.sub(r"(?:ng|nn|[bdgmnptkŋʔh])$", "", f2).lstrip("iu") or f2
+    v1 = re.sub(r"(?:[bdg]nn|nnh|ng|nn|gn|[bdgmnptkŋʔh])$", "", f1).lstrip("iu") or f1
+    v2 = re.sub(r"(?:[bdg]nn|nnh|ng|nn|gn|[bdgmnptkŋʔh])$", "", f2).lstrip("iu") or f2
     if f1 == f2:
         score += 2.5
     elif v1 == v2:

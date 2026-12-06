@@ -28,7 +28,9 @@ python3 ../../shared/fetch_open_data.py
 
 Pick a built-in preset from `shared/presets/`:
 - `ipa_generic` — works out-of-the-box for any Sinitic dialect written in IPA + tone digits.
-- `hakka_taiwan` — Taiwanese Hakka Romanization (客拼, 1–8 tones).
+- `hpp` — Hakka Pinyin Plus (擴展客家語拼音方案 / 擴展客拼，H++, 1–8 tones, pan-Hakka).
+- `hakka_taiwan` — Taiwanese Hakka Romanization (臺灣客拼 / 教育部《客家語拼音方案》, 1–8 tones).
+- `jpp` — Extended Jyutping Scheme (擴展粵拼方案，Jyutping++ / J++, pan-Yue with 7/8/9/10 checked tones).
 - `jyutping` — LSHK Jyutping (粵拼, 1–6 / 7–9 tones).
 - `tailo` — Taiwanese Minnan Tâi-lô (臺羅, 1–8 tones).
 
@@ -39,7 +41,7 @@ For another romanization scheme, copy one of the JSON presets and adjust `initia
 ```bash
 python3 ./scripts/audit_char_table.py \
   --input path/to/dialect.tsv \
-  --preset hakka_taiwan \
+  --preset hpp \
   --out audit_report.tsv \
   --holes coverage_holes.tsv
 ```

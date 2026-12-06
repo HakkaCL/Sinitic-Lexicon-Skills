@@ -22,12 +22,14 @@
 
 ## 內建音系預設（Presets）
 
-所有腳本透過 `--preset` 解耦音系記法，除內建四套預設外，亦支援傳入自訂 JSON 路徑：
+所有腳本透過 `--preset` 解耦音系記法，除內建六套預設外，亦支援傳入自訂 JSON 路徑：
 
 | Preset | 檔案 | 適用範圍 |
 |---|---|---|
 | `ipa_generic` | [`shared/presets/ipa_generic.json`](shared/presets/ipa_generic.json) | **任意漢語方言**（國際音標 IPA＋調號） |
-| `hakka_taiwan` | [`shared/presets/hakka_taiwan.json`](shared/presets/hakka_taiwan.json) | 臺灣客拼（1–8 調，相容各主流客家音系變體） |
+| `hpp` | [`shared/presets/hpp.json`](shared/presets/hpp.json) | 擴展客家語拼音方案（擴展客拼，H++，1–8 調，泛客語全音系） |
+| `hakka_taiwan` | [`shared/presets/hakka_taiwan.json`](shared/presets/hakka_taiwan.json) | 臺灣客拼（教育部《客家語拼音方案》，1–8 調，四縣／海陸／大埔／饒平／詔安／南四縣） |
+| `jpp` | [`shared/presets/jpp.json`](shared/presets/jpp.json) | 擴展粵拼方案（Jyutping++，J++，1–6 調＋7/8/9/10 入聲，泛粵全音系） |
 | `jyutping` | [`shared/presets/jyutping.json`](shared/presets/jyutping.json) | 粵拼 Jyutping（1–6 調，支援 7/8/9 入聲調） |
 | `tailo` | [`shared/presets/tailo.json`](shared/presets/tailo.json) | 臺羅 Tâi-lô（1–8 調，含 `-h` 喉塞與 `-nn` 鼻化） |
 
@@ -73,13 +75,13 @@ npm --prefix skills/dialect-tshet-uinh-deriver install
 ```bash
 # OCR 原稿結構體檢與詞條對齊抽取字音表
 python3 skills/dialect-ocr-to-char-table/scripts/align_word_entries.py \
-  --input examples/sample_ocr_entries.tsv --preset hakka_taiwan \
+  --input examples/sample_ocr_entries.tsv --preset hpp \
   --out /tmp/raw_chars.tsv --prov /tmp/raw_prov.tsv --todo /tmp/raw_todo.tsv
 
 # 與 MCPDict 既有參考表做無監督三桶診斷比對（僅供回核原圖）
 python3 skills/dialect-ocr-to-char-table/scripts/diff_mcpdict_ref.py \
   --input examples/sample_char_table.tsv --ref examples/sample_mcpdict_ref.tsv \
-  --preset hakka_taiwan --ref-preset ipa_generic --out /tmp/mcpdict_diff.tsv
+  --preset hpp --ref-preset ipa_generic --out /tmp/mcpdict_diff.tsv
 
 # 冪等繁簡雙形展開（保護 体／宁 等獨立繁體讀音字）
 python3 skills/dialect-ocr-to-char-table/scripts/expand_glyph_forms.py \
@@ -87,13 +89,13 @@ python3 skills/dialect-ocr-to-char-table/scripts/expand_glyph_forms.py \
 
 # 字表多引擎異常審計（支援任意 IPA 或預設方案）
 python3 skills/dialect-char-table-audit/scripts/audit_char_table.py \
-  --input examples/sample_char_table.tsv --preset hakka_taiwan --no-visual
+  --input examples/sample_char_table.tsv --preset hpp --no-visual
 
 # 多音字消歧＋自由變體兼收並蓄
 python3 skills/dialect-polyphone-disambig/scripts/disambig_words.py \
   --chars examples/sample_char_table.tsv \
   --words examples/sample_raw_words.tsv \
-  --preset hakka_taiwan --expand-free-variants \
+  --preset hpp --expand-free-variants \
   --out /tmp/disambig_out.tsv --todo /tmp/disambig_todo.tsv
 
 # 音韻輔助簡轉繁
@@ -106,12 +108,12 @@ python3 skills/dialect-lexicon-hygiene/scripts/s2t_phon.py \
 python3 skills/dialect-lexicon-hygiene/scripts/audit_word_char.py \
   --chars examples/sample_char_table.tsv \
   --words examples/sample_word_table.tsv \
-  --preset hakka_taiwan
+  --preset hpp
 
 # 產出中古音 → 方言音韻畫像（供編寫 nk2028 tshet-uinh 推導器）
 python3 skills/dialect-tshet-uinh-deriver/scripts/profile_mc_rules.py \
   --input examples/sample_char_table.tsv \
-  --preset hakka_taiwan
+  --preset hpp
 ```
 
 ---

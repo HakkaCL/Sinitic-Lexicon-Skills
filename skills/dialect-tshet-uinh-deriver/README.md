@@ -63,7 +63,7 @@ flowchart TD
 ## 四、怎麼開始使用？
 
 ### 方式一：透過 AI 助手執行
-> 「請用 `dialect-tshet-uinh-deriver` 讀取我的字表 `興寧.tsv`（客拼方案 `hakka_taiwan`），先產出《廣韻》音韻畫像，再幫我寫一份相容 `nk2028/tshet-uinh` 的推導腳本 `xingning.js`（含文白讀選項與 IPA 轉換），跑完 3,804 個音韻地位測試並根據系統性殘差迭代優化，最後連同例外字表一起輸出。」
+> 「請用 `dialect-tshet-uinh-deriver` 讀取我的字表 `興寧.tsv`（擴展客拼方案 `hpp`），先產出《廣韻》音韻畫像，再幫我寫一份相容 `nk2028/tshet-uinh` 的推導腳本 `xingning.js`（含文白讀選項與 IPA 轉換），跑完 3,804 個音韻地位測試並根據系統性殘差迭代優化，最後連同例外字表一起輸出。」
 
 ### 方式二：終端機直接執行
 
