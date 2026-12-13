@@ -18,7 +18,7 @@ PRESETS_DIR = HERE / "presets"
 DEFAULT_CACHE = HERE / "cache"
 
 HANZI_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U000323af]")
-TONE_TRAIL_RE = re.compile(r"\*?([0-9]+[a-z]?)(['\-=+*@?/\\]*(?:`[0-9]+)?)$")
+TONE_TRAIL_RE = re.compile(r"(?:\*([0-9]+)|([0-9]+[a-z]?)(?:\*[0-9]*)?)(['\-=+*@?/\\]*(?:`[0-9]+)?)$")
 
 QINGZHUO = {}
 for _m in "幫端知精莊章見影心生書曉":
@@ -124,7 +124,7 @@ def split_syllable(syl: str, preset: dict):
         return "", "", ""
     m = TONE_TRAIL_RE.search(s)
     if m:
-        tone, body = m.group(1), s[: m.start()]
+        tone, body = (m.group(1) or m.group(2)), s[: m.start()]
     else:
         tone, body = "", s
     if body in preset["_syllabic"]:

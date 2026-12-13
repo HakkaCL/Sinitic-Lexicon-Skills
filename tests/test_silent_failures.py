@@ -411,7 +411,10 @@ class HakkaPresetsTest(unittest.TestCase):
             ("tiann1", ("t", "iann", "1"), "nas_v"),
             ("uadnn8", ("", "uadnn", "8"), "stop_t"),
             ("hiunnh7", ("h", "iunnh", "7"), "stop_q"),
-            ("liu1c", ("l", "iu", "1c"), "open"),
+            ("liu01", ("l", "iu", "01"), "open"),
+            ("sa1*", ("s", "a", "1"), "open"),
+            ("ha5*", ("h", "a", "5"), "open"),
+            ("san1*2", ("s", "an", "1"), "nas_n"),
             ("ngai53", ("ng", "ai", "53"), "open"),
         ]
         for syl, expected_split, expected_coda in cases:
@@ -431,7 +434,8 @@ class HakkaPresetsTest(unittest.TestCase):
             ("dung1", ("d", "ung", "1"), "nas_ng"),
             ("gug7", ("g", "ug", "7"), "stop_k"),
             ("tiann1", ("t", "iann", "1"), "nas_v"),
-            ("liu1c", ("l", "iu", "1c"), "open"),
+            ("liu01", ("l", "iu", "01"), "open"),
+            ("san1*2", ("s", "an", "1"), "nas_n"),
         ]
         for syl, expected_split, expected_coda in cases:
             parts = pu.split_syllable(syl, tw)
